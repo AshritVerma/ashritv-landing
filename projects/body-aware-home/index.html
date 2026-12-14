@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A home that reads the people in it — Ashrit Verma</title>
+  <meta name="description" content="Real-time body data from Whoop, Apple Watch, Eight Sleep, Tempur-Pedic, EEG and room sensors steers everything in the house, tuned to each person the moment they walk into a room.">
+  <link rel="canonical" href="https://ashritv.com/projects/body-aware-home">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="A home that reads the people in it — Ashrit Verma">
+  <meta property="og:description" content="Real-time body data from Whoop, Apple Watch, Eight Sleep, Tempur-Pedic, EEG and room sensors steers everything in the house, tuned to each person the moment they walk into a room.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ashritv.com/projects/body-aware-home">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=mxmxz88p">
+  <link rel="stylesheet" href="/projects.css?v=mxmxz88p">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-projects">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <a class="site-mark" href="/">Ashrit<span class="site-mark-dot">&nbsp;</span>Verma</a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a><a href="/jarvis-voice">Jarvis Voice</a><a href="/blog">Blog</a></nav>
+  <button type="button" class="theme-toggle" data-theme-toggle title="Toggle color theme" hidden>
+    <span data-theme-label>Theme</span>
+  </button>
+</header>
+  <main id="main">
+<article class="pf pf-item" style="--pf-accent:#7cc4ff">
+  <p class="pf-crumb"><a href="/projects">Projects</a> / <span>Ideas</span></p>
+  <header class="pf-item-head">
+    <div class="pf-item-text">
+      <p class="pt-tags pf-item-tags">#home #hardware #agents #neuro</p>
+      <h1>A home that reads the people in it</h1>
+      <p class="pf-item-oneline">Real-time body data from Whoop, Apple Watch, Eight Sleep, Tempur-Pedic, EEG and room sensors steers everything in the house, tuned to each person the moment they walk into a room.</p>
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> My girlfriend is comfortable sitting at about 80°F. I sleep best at about 65°F. One thermostat can&#39;t serve us both, so the house should know who is in each room, read what each body needs, and give each of us our own climate, even on two sides of the same bed.</p>
+    </div>
+    <div class="pf-item-art"><span class="pt-art"><canvas data-seed="body-aware-home" aria-hidden="true"></canvas></span></div>
+  </header>
+  <dl class="pf-meta">
+    <div><dt>Years</dt><dd>2026</dd></div>
+    <div><dt>Status</dt><dd>In design</dd></div>
+    <div><dt>Area</dt><dd>Ideas</dd></div>
+    <div><dt>Private repos</dt><dd>carrier-hvac, roborock-monitor</dd></div>
+  </dl>
+  
+  
+  <section class="pf-build" aria-labelledby="pf-build-h">
+    <h2 id="pf-build-h">Stack, cost and what it needs</h2>
+    <div class="pf-build-cols">
+      <div class="pf-build-col">
+        <h3>Tech stack</h3>
+        <ul class="pf-build-stack"><li>Python HVAC controller (built)</li><li>Carrier API</li><li>Govee, Dyson and IQAir reference sensors</li><li>Big Ass Fans</li><li>Philips Hue</li><li>ODK shades via Tuya</li><li>Fingerbot (Carepod humidifier)</li><li>Roborock</li><li>iMessage triggers</li><li>macmesh failover</li><li>Apple HealthKit (planned)</li><li>Whoop API (planned)</li><li>Eight Sleep API (planned)</li><li>Muse EEG via BrainFlow (planned)</li></ul>
+      </div>
+      <div class="pf-build-col">
+        <h3>Cost</h3>
+        <p>Reuses the devices already in the house. New spend: Eight Sleep Pod, Whoop membership, presence sensors and smart vents. Total not tracked yet.</p>
+      </div>
+      <div class="pf-build-col">
+        <h3>What it needs</h3>
+        <ul class="pf-build-needs"><li>Body signals: Whoop (HRV, skin temperature, sleep stage), Apple Watch (heart rate, wrist temperature), Eight Sleep and Tempur-Pedic sleep trackers, Muse EEG when worn</li><li>Signals without wearables: thermal camera for skin temperature, mmWave radar for presence and breathing, CO2 per room</li><li>Who is where: ultra-wideband from each person&#39;s phone and watch, so every room knows who just walked in</li><li>A profile per person: comfort targets awake and asleep, learned from their own body data instead of set by hand</li><li>Rules for shared rooms: favor whoever is asleep, then give each person their own microclimate with local devices</li><li>Per-person microclimates: Eight Sleep&#39;s two bed sides, a fan aimed at one seat, a heater at another, smart vents for room-by-room HVAC</li><li>Wire in what&#39;s already built: Carrier HVAC controller, Big Ass Fans, Hue scenes, ODK shades, Carepod humidifier, Roborocks, Mac lights</li><li>Replace the asleep/awake texts with detected sleep onset and wake-up, from Eight Sleep, Whoop and EEG</li><li>Wake-up by sleep stage: Hue sunrise, shades opening, warmer room in the last light-sleep window</li><li>More to control: shower and water-heater temperature per person, air purifiers driven by PM2.5 and CO2, music for sleep onset, SimpliSafe arming when everyone&#39;s asleep, robot vacuums when nobody&#39;s home</li><li>Cleia too: patio and dog door, her own comfort while we&#39;re out</li><li>Privacy: body data stays on the home&#39;s own machines; each person can see and delete theirs</li></ul>
+      </div>
+    </div>
+  </section>
+  <section class="pf-related" aria-labelledby="pf-related-h">
+    <h2 id="pf-related-h">More in Ideas</h2>
+    <div class="pf-grid pf-grid-related">
+<a class="pt pt-small" href="/projects/mech-interp" data-cat="Ideas" data-tags="interpretability ml research">
+  <span class="pt-top"><span class="pt-mark" aria-hidden="true">MI</span><span class="pt-tags">#interpretability #ml #research</span></span>
+  <span class="pt-art"><canvas data-seed="mech-interp" aria-hidden="true"></canvas></span>
+  <span class="pt-title">Mechanistic interpretability</span>
+  <span class="pt-desc">Ideas for opening up neural networks and seeing how they actually work inside. Details coming soon.</span>
+  <span class="pt-foot">2026 &middot; Idea</span>
+</a>
+<a class="pt pt-small" href="/projects/personal-ai-from-birth" data-cat="Ideas" data-tags="agents hci">
+  <span class="pt-top"><span class="pt-mark" aria-hidden="true">AP</span><span class="pt-tags">#agents #hci</span></span>
+  <span class="pt-art"><canvas data-seed="personal-ai-from-birth" aria-hidden="true"></canvas></span>
+  <span class="pt-title">A personal AI from birth</span>
+  <span class="pt-desc">Everyone gets a hyper-personal AI that knows them and can represent them as a digital twin: interpretable, accountable and given rights of its own.</span>
+  <span class="pt-foot">2026 &middot; Idea</span>
+</a>
+<a class="pt pt-small" href="/projects/talk-to-ancestors" data-cat="Ideas" data-tags="hci memory">
+  <span class="pt-top"><span class="pt-mark" aria-hidden="true">TT</span><span class="pt-tags">#hci #memory</span></span>
+  <span class="pt-art"><canvas data-seed="talk-to-ancestors" aria-hidden="true"></canvas></span>
+  <span class="pt-title">Talk to your past generations</span>
+  <span class="pt-desc">Conversations with the generations of your family that came before you.</span>
+  <span class="pt-foot">2026 &middot; Idea</span>
+</a>
+<a class="pt pt-small" href="/projects/relationships-longitudinal" data-cat="Ideas" data-tags="hci research">
+  <span class="pt-top"><span class="pt-mark" aria-hidden="true">AI</span><span class="pt-tags">#hci #research</span></span>
+  <span class="pt-art"><canvas data-seed="relationships-longitudinal" aria-hidden="true"></canvas></span>
+  <span class="pt-title">AI in relationships, over years</span>
+  <span class="pt-desc">Follow people for months as AI remembers, speaks up and learns them, and measure what changes in their relationships with each other and with themselves.</span>
+  <span class="pt-foot">2026 &middot; Idea</span>
+</a>
+    </div>
+  </section>
+</article>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-cols">
+    <p>Ashrit Verma &middot; 2026 &middot; Cambridge,&nbsp;MA</p>
+    <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/jarvis-voice">jarvis voice</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
+  </div>
+</footer>
+  <script src="/theme.js?v=mxmxz88p" defer></script>
+  <script src="/projects.js?v=mxmxz88p" defer></script>
+</body>
+</html>
