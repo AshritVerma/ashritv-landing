@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#quantum #hardware #research</p>
       <h1>Fastest ion-trap quantum network</h1>
       <p class="pf-item-oneline">Helped build the fastest trapped-ion quantum network: remote entanglement at 250 Hz over photonic interconnects (PRL 133, 090802).</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> I chose physics because I needed to know why everything works, and believed that understanding would let me build things that help people.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="ion-network" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,12 +44,52 @@
     <div><dt>Years</dt><dd>2021–2024</dd></div>
     <div><dt>Status</dt><dd>Published</dd></div>
     <div><dt>Area</dt><dd>Physics</dd></div>
+    <div><dt>Context</dt><dd>Duke Quantum Center, Chris Monroe&#39;s group; undergraduate research, March 2022 to May 2024</dd></div>
+    <div><dt>My contribution</dt><dd>Automated the fiber coupling of single photons and integrated it with the lab&#39;s control software; co-author on the paper</dd></div>
+    <div><dt>Funding</dt><dd>Lab-funded; supported in part by a Duke undergraduate research grant</dd></div>
   </dl>
   <div class="pf-actions">
     
     <p class="pf-links"><a href="https://doi.org/10.1103/PhysRevLett.133.090802" rel="noopener noreferrer">Physical Review Letters &nearr;</a><a href="https://drive.google.com/file/d/1s4PR78vBTTARgHbSlsKd8wWwvOScoNBR/view" rel="noopener noreferrer">Best Poster, Triangle Student Research Competition (2023) &nearr;</a><a href="https://drive.google.com/file/d/1IFGP1rQpnDlVRAsLSqXcvvkF0Z0llD4z/view" rel="noopener noreferrer">Stanford Research Conference poster (2024) &nearr;</a><a href="https://meetings.aps.org/Meeting/DAMOP24/Session/Y10.5" rel="noopener noreferrer">DAMOP 2024 abstract &nearr;</a><a href="https://thequantuminsider.com/2024/09/04/researchers-achieve-fast-photon-mediated-entanglement-to-advance-quantum-technologies/" rel="noopener noreferrer">The Quantum Insider coverage &nearr;</a><a href="https://github.com/AshritVerma/Quantum-Networks" rel="noopener noreferrer">Quantum-Networks &nearr;</a><a href="https://github.com/AshritVerma/fiberocktis" rel="noopener noreferrer">fiberocktis &nearr;</a></p>
   </div>
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">The problem</h2>
+    <p>Trapped ions are one of the leading platforms for quantum computing, but scaling up a single trap runs into hard limits: longer ion chains crowd their motional modes, slow their gates and grow more sensitive to heating. Photonic interconnects can instead link separate trap modules into one larger machine, by entangling ions in different traps through the photons they emit. The rate of that entanglement decides whether it is useful.</p>
+    
+    <p class="pf-about-links"><span class="pf-about-links-k">Sources</span><a href="https://doi.org/10.1103/PhysRevLett.133.090802" rel="noopener noreferrer">O&#39;Reilly et al., Physical Review Letters 133, 090802 (2024) &nearr;</a></p>
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">What I did</h2>
+    
+    <ul><li>Built a test breadboard replica of the main experiment to find the optics and actuator configurations that make automatic fiber coupling work.</li><li>Moved the validated configuration into the main experiment and wrote a scanning algorithm with deterministic optimization that couples single photons into fiber without a person aligning it by hand.</li><li>Integrated it into the lab&#39;s ARTIQ control software with a graphical interface.</li><li>Jameson O&#39;Reilly&#39;s PhD dissertation credits it as “a crucial script for automatic fiber coupling.”</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Numbers, metrics, measurements of success</h2>
+    <p>Together with continuous sympathetic cooling by a co-trapped ion, this work contributed to photon-mediated entanglement between trapped ions at 250(8) Hz with a fidelity of at least 93.7%, the fastest reported at the time at a Bell-state fidelity above 70%.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">Evidence</h2>
+    
+    <ul><li>Co-author, Physical Review Letters 133, 090802 (2024).</li><li>Covered by The Quantum Insider.</li><li>Best Poster, Triangle Student Research Competition (2023), one of three awarded among about 100 researchers.</li><li>Presented at the Stanford Research Conference, the National Conference on Undergraduate Research and the Carolina Science Symposium; co-author on a DAMOP 2024 abstract.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-4">
+    <h2 id="pf-about-4">What I learned</h2>
+    <p>How to build instruments and automate experiments, and that the enemy is drift: an alignment that is perfect at calibration is wrong an hour later. I also learned what I wanted from research. The work became engineering, the road to helping anyone stretched into decades, and that is part of why I moved to AI, where I can build, deploy and iterate in days.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-5">
+    <h2 id="pf-about-5">Acknowledgements</h2>
+    <p>Chris Monroe, for welcoming me into his lab. Jameson O&#39;Reilly, George Toh, Sagnik Saha, Isabella Goetting, Mikhail Shalaev and Ashish Kalakuntla, for teaching me and for building the network. Aniket Dalvi in Kenneth Brown&#39;s group, for help with the lab&#39;s control-software extensions.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -66,6 +106,10 @@
         <ul class="pf-build-needs"><li>Trapped-ion nodes</li><li>Photonic links</li><li>Fiber coupling</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=Fastest%20ion-trap%20quantum%20network">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Physics</h2>
@@ -108,7 +152,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

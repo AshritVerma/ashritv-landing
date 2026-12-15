@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#mac #open-source</p>
       <h1>studio-light</h1>
       <p class="pf-item-oneline">Keeps a Mac Studio or Mac mini&#39;s front light off during the hours you choose and mutes Cursor&#39;s sounds with it.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> The front light on my Mac Studio is bright enough to notice at night, and the Mac has to stay on.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="studio-light" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,12 +44,26 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Live</dd></div>
     <div><dt>Area</dt><dd>Tools</dd></div>
+    <div><dt>Context</dt><dd>Independent; open source</dd></div>
   </dl>
   <div class="pf-actions">
     
     <p class="pf-links"><a href="https://github.com/AshritVerma/studio-light" rel="noopener noreferrer">studio-light &nearr;</a></p>
   </div>
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it does</h2>
+    <p>Keeps the front power light of a Mac Studio or Mac mini off during the hours you choose while the Mac stays on, and optionally mutes Cursor&#39;s agent sounds for the same hours. Setup takes about two minutes.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">How it works</h2>
+    <p>The light&#39;s brightness lives in a few system management controller keys. Setup builds a small C tool that talks to the controller, tries the known keys until you confirm the light is fully off, and records each key&#39;s normal value. A system job runs once a minute and only ever undoes its own change, so sleep, wake and restarts can&#39;t leave the light on for more than a minute. No network access, no menu-bar app.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -66,6 +80,10 @@
         <ul class="pf-build-needs"><li>Smart light</li><li>Schedule on each Mac</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=studio-light">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Tools</h2>
@@ -108,7 +126,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

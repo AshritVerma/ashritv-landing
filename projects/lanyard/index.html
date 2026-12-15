@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#mac #reverse-engineering</p>
       <h1>Lanyard</h1>
       <p class="pf-item-oneline">Manage your iPhone&#39;s apps and home screen from your Mac over USB or Wi-Fi.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> I wanted to reorganize my iPhone&#39;s home screen and clear out apps from my Mac, without tapping through the phone or mirroring its screen.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="lanyard" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,10 +44,25 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Working</dd></div>
     <div><dt>Area</dt><dd>Tools</dd></div>
+    <div><dt>Context</dt><dd>Independent; built with REA after studying iMazing</dd></div>
+    <div><dt>My contribution</dt><dd>Product decisions and direction; implementation with AI coding agents</dd></div>
     <div><dt>Private repos</dt><dd>lanyard</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it does</h2>
+    
+    <ul><li>See every app and what it takes up, sorted by size.</li><li>See the whole home screen on the Mac with the phone&#39;s real icons: every page, folder, widget and the dock.</li><li>Rearrange the home screen from a plan file. The current layout is backed up first and can be restored.</li><li>Save an app&#39;s data to the Mac before deleting it, so a cleanup doesn&#39;t throw anything away.</li><li>Storage, battery health and charge cycles at a glance.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">How it works</h2>
+    <p>It talks to the phone over a cable or Wi-Fi using the same services Finder and Xcode use. iOS has no “back up one app” command, so Lanyard asks the phone for a normal backup and keeps only the chosen apps&#39; files, discarding everything else as it arrives. The Mac never holds a copy of the whole phone. It is an independent project, written from scratch.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -64,6 +79,10 @@
         <ul class="pf-build-needs"><li>iPhone over USB or Wi-Fi</li><li>Mac app UI</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=Lanyard">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Tools</h2>
@@ -106,7 +125,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

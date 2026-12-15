@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#education #ml</p>
       <h1>SquishyGPT</h1>
       <p class="pf-item-oneline">A private voice-enabled study chat over optometry flashcard sets, grounded with RAG.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> Someone close to me was studying optometry from her own flashcards. A general chatbot answers from the internet. She needed answers that reflect how she actually studied.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="squishygpt" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,12 +44,27 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Deployed</dd></div>
     <div><dt>Area</dt><dd>Products</dd></div>
+    <div><dt>Context</dt><dd>Independent; built for one user</dd></div>
+    <div><dt>My contribution</dt><dd>Designed and built it</dd></div>
   </dl>
   <div class="pf-actions">
     
     <p class="pf-links"><a href="https://github.com/AshritVerma/squishygpt" rel="noopener noreferrer">squishygpt &nearr;</a></p>
   </div>
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">How it works</h2>
+    <p>A private, mobile-first chat over her study sets. Each flashcard becomes one embedded chunk. At question time it retrieves the most similar cards and hands them to Claude as context, by text or by voice. New sets are added by pasting an export into the app.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">Reproducibility</h2>
+    <p>The code is public and ships with a sample set to try. It needs a Postgres database with pgvector and Anthropic and OpenAI keys.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -66,6 +81,10 @@
         <ul class="pf-build-needs"><li>Model API keys</li><li>Railway app and Postgres</li><li>Course content to learn from</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=SquishyGPT">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Products</h2>
@@ -108,7 +127,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

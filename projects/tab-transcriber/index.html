@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#browser #privacy</p>
       <h1>Tab Transcriber</h1>
       <p class="pf-item-oneline">On-device Whisper transcripts for local media files and Google Drive videos, right in Chrome.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> I wanted transcripts of videos sitting in Google Drive and on my disk, without uploading them anywhere.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="tab-transcriber" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,13 +44,34 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Shipping</dd></div>
     <div><dt>Area</dt><dd>Products</dd></div>
+    <div><dt>Context</dt><dd>Independent</dd></div>
+    <div><dt>My contribution</dt><dd>Product decisions and direction; implementation with AI coding agents</dd></div>
     <div><dt>Private repos</dt><dd>tab-transcriber, tab-transcriber-release</dd></div>
   </dl>
   <div class="pf-actions">
     
     <p class="pf-links"><a href="https://ashritverma.github.io/tab-transcriber-site/" rel="noopener noreferrer">Tab Transcriber site &nearr;</a><a href="https://github.com/AshritVerma/tab-transcriber-site" rel="noopener noreferrer">tab-transcriber-site &nearr;</a></p>
   </div>
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it does</h2>
+    <p>A Chrome extension that makes private, on-device transcripts of video and audio: local files of any length, Google Drive videos, and players on a web page as they play. Whisper runs in the browser on WebGPU, and nothing is uploaded. The transcript is timestamped, searchable, click-to-seek, and exports to text, Markdown, SRT, WebVTT or JSON.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">Decisions that shaped it</h2>
+    
+    <ul><li>Least privilege. Drive, downloads and per-site access are optional permissions, requested at the moment of use.</li><li>No remote code. Model weights are pinned to exact commits, so a change upstream can&#39;t silently change what users run.</li><li>No tab-capture permission. It works, but it adds Chrome&#39;s “read and change all your data on all websites” install warning. Capturing the page&#39;s own player needs no permission. The cost is no capture of players embedded from another site.</li><li>Explicit language. The model doesn&#39;t detect language and silently assumes English, so the picker is shown up front.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Ethics and consent</h2>
+    <p>No accounts, no analytics and no uploads.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -67,6 +88,10 @@
         <ul class="pf-build-needs"><li>On-device speech model</li><li>Chrome Web Store listing</li><li>Landing page</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=Tab%20Transcriber">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Products</h2>
@@ -109,7 +134,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

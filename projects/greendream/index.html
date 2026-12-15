@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#hardware #hci #hackathon #open-source</p>
       <h1>GreenDream</h1>
       <p class="pf-item-oneline">Turns the MIT Green Building&#39;s 153-window facade into an embodied AI: say something and the building becomes it, then at night it dreams the day&#39;s inputs into a story.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> Tetris on the Green Building works because anyone gets it instantly. I wanted an AI on the building that was just as obvious: you say something, and the building becomes it.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="greendream" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,12 +44,51 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Demoed</dd></div>
     <div><dt>Area</dt><dd>Hackathons</dd></div>
+    <div><dt>Context</dt><dd>Sundai Club Hack 140, with E14 Fund: make the MIT Green Building an embodied AI</dd></div>
+    <div><dt>My contribution</dt><dd>Concept and design; implementation with AI coding agents</dd></div>
   </dl>
   <div class="pf-actions">
     
     <p class="pf-links"><a href="https://github.com/AshritVerma/GreenDream" rel="noopener noreferrer">GreenDream &nearr;</a></p>
   </div>
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it is</h2>
+    <p>By day the building becomes what you tell it. At night it dreams the day back. Anyone can tell the tower what they want to see: a thing, a place, a feeling, a moment. While it is awake it performs it across its 153 windows. At sunrise it wakes and at sunset it falls asleep. Then everything it was told that day is composed into a dream with an arc, where the day&#39;s things recur, merge, invert, rain down as tiny copies and dissolve into sparks, played dim and slow. A journal page keeps what people said and what the building dreamt.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">How it works</h2>
+    
+    <ul><li>Sense: prompts from a text box, speech or a phone page, turned into a scene specification the model fills in, so the result is legible on a 17 by 9 grid by construction. Real sunrise and sunset times for MIT.</li><li>Internal state: a phase (dawn, day, dusk, night) from the clock, a log of the day&#39;s prompts, and at night a dream script with acts, sources and transitions.</li><li>Express: light floods up from the base at dawn; at dusk eyelids close from the top and breathing slows; at night, dream operations such as echo, merge, invert and fragment.</li><li>It runs fully offline with a built-in composer, and with Claude for open-vocabulary prompts and written dreams.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Prototyping and iteration</h2>
+    <p>Before settling on this I built ten separate concepts for the building, each runnable in the simulator: vital signs, a gaze, a pose mirror, an audio pulse, mood from speech, transitions between worlds, a swarm driven by phones, a flashlight-sensitive skin, weather and circadian senses, and a creature with drives. GreenDream took the most intuitive piece and added the part that makes it feel alive: it remembers the day.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">What I don&#39;t know yet</h2>
+    <p>How people should talk to a building. A text message reaches anyone anywhere, but standing in front of it and speaking is a different relationship. I treat the input channel as a design question, not a detail.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-4">
+    <h2 id="pf-about-4">Acknowledgements</h2>
+    <p>Built on Nevin Thinagar&#39;s 17x9-Tetris display code for the Green Building. Thanks to Sundai Club and E14 Fund for the hack.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-5">
+    <h2 id="pf-about-5">Reproducibility</h2>
+    <p>The code is public and opens with an interactive replay that works offline.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -66,6 +105,10 @@
         <ul class="pf-build-needs"><li>Access to the Green Building display</li><li>Camera for gesture input</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=GreenDream">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Hackathons</h2>
@@ -101,7 +144,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

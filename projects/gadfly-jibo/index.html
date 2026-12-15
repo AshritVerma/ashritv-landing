@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#robotics #voice #hci</p>
       <h1>Gadfly et Jibo</h1>
       <p class="pf-item-oneline">Gadfly given a body: Jibo&#39;s light ring, gaze and movement show when it is listening, thinking or has a thought to share.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> On a laptop, and even as a hologram, Gadfly had one way to respond: a spoken turn. Sometimes the best response, as after a personal story, is an acknowledgment that lets the room sit with what was said. Only a body can give one.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="gadfly-jibo" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,10 +44,73 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>In progress</dd></div>
     <div><dt>Area</dt><dd>Research</dd></div>
+    <div><dt>Context</dt><dd>MIT Media Lab, Personal Robots group, with Sarah Gillet Schlegel</dd></div>
+    <div><dt>My contribution</dt><dd>Built the bridge between Gadfly and Jibo, the state-to-body mapping and the robot session tools</dd></div>
     <div><dt>Private repos</dt><dd>jibo_gadfly</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">The problem</h2>
+    <p>In the seminar, people cared that Gadfly was visibly listening. The hologram put it at eye level, but it could not turn toward a particular person, and whatever I wrote in the prompt, its only move was to speak. Research on robots in groups shows that gaze alone can make someone an addressee instead of a bystander, that a peripheral robot can balance who speaks, and that backchannels such as nods ease a team&#39;s load.</p>
+    
+    <p class="pf-about-links"><span class="pf-about-links-k">Sources</span><a href="https://doi.org/10.1145/1514095.1514109" rel="noopener noreferrer">Mutlu et al. 2009, gaze and participant roles &nearr;</a><a href="https://doi.org/10.1109/HRI.2019.8673013" rel="noopener noreferrer">Tennent, Shen &amp; Jung 2019, Micbot &nearr;</a><a href="https://doi.org/10.1145/2441776.2441954" rel="noopener noreferrer">Jung et al. 2013, backchanneling robots &nearr;</a></p>
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">How it works</h2>
+    <p>Jibo listens to the room through its own microphone array. A bridge streams that audio into the same Gadfly session and maps each of Gadfly&#39;s states onto the robot. Jibo has no arms, so what the raised hand needs is not a limb but a signal that stays visible from anywhere at the table.</p>
+    <ul><li>Ring off: listening.</li><li>Amber ring and “I have a thought” on its face: the hand is up. A person calls on it by button or by name.</li><li>Blue ring: working on an answer.</li><li>Teal ring: speaking, in Jibo&#39;s own voice or in Gadfly&#39;s.</li><li>A stand-in Jibo runs on a laptop, so every change can be tested without the robot.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Prototyping and iteration</h2>
+    <p>Tabletop tests during development surfaced problems the laptop version never had.</p>
+    <ul><li>It never raised its hand. Most lines were direct questions to it, and the drift auditor read its answers, which lack a question mark, as drift and kept raising the threshold.</li><li>Speech recognition misheard its name.</li><li>The self-critic sent back four of five lines, two of them for citing readings it could not see.</li><li>I fixed the auditor, the critic and the name handling, and added a speaker check that times how fast Jibo&#39;s speaker starts, so the bridge knows when each line has ended and when it is safe to listen again.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">Numbers, metrics, measurements of success</h2>
+    <p>With Jibo I can record a session as text and decisions (never audio), including when the robot started and finished each line, and replay it later with other settings. In scripted scenes, a silent nod let three of nine personal-story runs pass with no spoken turn, and six of nine when the nod was required by rule. The nods so far were logged, not seen by a real group. Whether a nod leaves a speaker feeling heard is what I&#39;ll test next.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-4">
+    <h2 id="pf-about-4">What didn&#39;t work, and what&#39;s next</h2>
+    <p>Gadfly on Jibo has run in tabletop tests and a short pilot. It has not yet sat in a live discussion. The first study I want to run is my first research question: whether gaze and head movement let Jibo do what Gadfly could not when my classmates told their stories, and stay part of the conversation without speaking.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-5">
+    <h2 id="pf-about-5">What I learned</h2>
+    <p>Working in Jibo&#39;s codebase taught me the Model Context Protocol, which I then used to let Döst plug into the memory people have already built in their own AI tools. It also taught me to specify a body by function, not hardware: a floor request visible from anywhere, turning toward whoever speaks, a brief nod and a speaking signal, each meaning one thing.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-6">
+    <h2 id="pf-about-6">How it connects to my vision</h2>
+    <p>The Personal Robots group studies companions that act more like a helpful presence than a smart tool, over long encounters with real people. This is my first step into that work, and the route to a question I care about: what it means to grow up with a technology that remembers you.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-7">
+    <h2 id="pf-about-7">Acknowledgements</h2>
+    <p>Sarah Gillet Schlegel, whose research showed that a robot&#39;s gaze can draw quieter people into a conversation, and who made the Jibo integration possible.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-8">
+    <h2 id="pf-about-8">Publication status</h2>
+    <p>Described in the HRI 2027 late-breaking report “Prompt, Harness, Body” (submitted December 2026, under review).</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-9">
+    <h2 id="pf-about-9">Effort</h2>
+    <p>Started October 30, 2026, alongside the fall build of Gadfly.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -64,6 +127,10 @@
         <ul class="pf-build-needs"><li>A Jibo robot</li><li>Gadfly running as the brain</li><li>Bridge from Gadfly&#39;s states to Jibo&#39;s light ring, gaze and movement</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>If you study robots in groups, or have a group that would host a robot participant for a few sessions, I&#39;d like to talk. <a href="mailto:ashrit@mit.edu?subject=Gadfly%20et%20Jibo">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Research</h2>
@@ -106,7 +173,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

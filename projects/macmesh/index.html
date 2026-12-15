@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#mac #agents</p>
       <h1>macmesh</h1>
       <p class="pf-item-oneline">Run Claude (or yourself) on any of your Macs from any one of them; services fail over to a backup Mac and settings stay in sync.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> I work across three Macs, and my agents kept needing whichever one I wasn&#39;t sitting at. I didn&#39;t want to switch computers for them.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="macmesh" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,10 +44,31 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Working</dd></div>
     <div><dt>Area</dt><dd>Tools</dd></div>
+    <div><dt>Context</dt><dd>Independent</dd></div>
+    <div><dt>My contribution</dt><dd>Product decisions and direction; implementation with AI coding agents</dd></div>
     <div><dt>Private repos</dt><dd>macmesh, fleet</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it does</h2>
+    <p>Run commands on any of your Macs from any one of them, over a private Tailscale network. It is a command-line tool for you and a set of tools for Claude, so Claude can work on one Mac while you chat from another. It also compares and copies settings between Macs, so they stay on the same setup.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">How it works</h2>
+    
+    <ul><li>No ports are opened on your router and nothing is reachable from the internet. Only your own devices can connect, and only as your user.</li><li>No keys to copy between Macs. Tailscale handles identity.</li><li>A desktop-session mode runs a command inside a Mac&#39;s logged-in session, for the things a remote shell can&#39;t do: the Keychain, permission prompts, talking to apps.</li><li>Services can fail over to a backup Mac, so a project that depended on one machine survives that machine being off.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">What didn&#39;t work</h2>
+    <p>On macOS, Tailscale&#39;s per-session helper sometimes hangs at 100% CPU and blocks every new session. The tool now detects and heals that.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -64,6 +85,10 @@
         <ul class="pf-build-needs"><li>Two or more Macs</li><li>MCP connection on each</li><li>Routing between machines</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=macmesh">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Tools</h2>
@@ -106,7 +131,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#neuro #hardware #research</p>
       <h1>Do prosthetic percepts stay the same?</h1>
       <p class="pf-item-oneline">A redesigned PRIMA retinal implant (tiled chips, better beam shaping and built-in logging) and a record-and-replay test of whether percepts stay stable. In simulation, comparing scenes caught drift at chance; near-threshold probe pairs caught it 83% of the time in about 30 minutes.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> When a retinal-implant user&#39;s vision changes over months, no one can tell whether the device, the retina or the brain changed. I wanted a test that could.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="prima" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,10 +44,49 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Proposal + simulation</dd></div>
     <div><dt>Area</dt><dd>Research</dd></div>
+    <div><dt>Context</dt><dd>Group project in a neuroengineering class at MIT: a research proposal and the simulation behind it</dd></div>
+    <div><dt>My contribution</dt><dd>Reframed the project around percept stability, built the simulation and proposed the implant redesign</dd></div>
     <div><dt>Private repos</dt><dd>prima-percept-stability</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">The problem</h2>
+    <p>PRIMA is a light-powered subretinal implant that restores some central vision in geographic atrophy. Patients&#39; percepts may drift over time, and today there is no way to separate a change in the device from a change in the retina or in how the brain reads the signal, because nobody can remember exactly what they saw months ago.</p>
+    
+    <p class="pf-about-links"><span class="pf-about-links-k">Sources</span><a href="https://doi.org/10.1056/NEJMoa2501396" rel="noopener noreferrer">Holz et al., NEJM 2025 &nearr;</a><a href="https://doi.org/10.1038/s41467-022-28125-x" rel="noopener noreferrer">Palanker et al., Nature Communications 2022 &nearr;</a></p>
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">The proposal</h2>
+    <p>Record what the camera sees once, replay the identical input months later, and have the patient compare nearly identical pairs in one sitting, so no memory of old percepts is needed. The proposal also redesigns the implant: tiled chips, better beam shaping and built-in logging.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">How it works</h2>
+    <p>The simulation renders PRIMA percepts (378 hexagonal 100 µm pixels, 14 brightness levels, Gaussian phosphenes), applies drift models, and runs a simulated observer through both test designs, with a Cochran&#39;s Q test for change.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">Numbers, metrics, measurements of success</h2>
+    
+    <ul><li>Comparing different scenes could not detect drift: about 5%, the chance level, for every drift type.</li><li>Near-threshold probe pairs detected patchy brightness drift 83% of the time with 8 repeats (about 30 minutes per arm).</li><li>A rerun with 2,000 simulated patients per point agreed: 81% at 8 repeats and 99% at 16 repeats for the larger drift, 54% and 91% for the smaller one.</li><li>Learning alone set off false alarms 2 to 4% of the time.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-4">
+    <h2 id="pf-about-4">What didn&#39;t work, and what&#39;s next</h2>
+    <p>The first version of the test, a rank-correlation map, and the first attempt at probe pairs both failed and are kept in the repository for the record. Probe pairs miss uniform shifts and dimming, so pointing and brightness matching stay in the design. All of this is simulation. The next step would be the same protocol with a real implant&#39;s logged input. The project started from a teammate&#39;s idea of replaying recorded scenes for implant users, and I discussed it with the PRIMA team at Science Corp before the final presentation.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-5">
+    <h2 id="pf-about-5">Reproducibility</h2>
+    <p>The simulation runs locally on open-source tools and uses test scenes that ship with scikit-image, so there is nothing to download.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -64,6 +103,10 @@
         <ul class="pf-build-needs"><li>Prosthetic percept data</li><li>Image analysis pipeline</li><li>Stability metrics over time</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=Do%20prosthetic%20percepts%20stay%20the%20same%3F">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Research</h2>
@@ -106,7 +149,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

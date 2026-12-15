@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -47,7 +47,14 @@
     <div><dt>Private repos</dt><dd>carrier-hvac, roborock-monitor</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">Related work of mine</h2>
+    <p>The controller that already steers my heating and cooling from room sensors is the first piece.</p>
+    
+    <p class="pf-about-links"><span class="pf-about-links-k">Related</span><a href="https://ashritv.com/projects/home" rel="noopener noreferrer">Home automation stack &nearr;</a></p>
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -64,6 +71,10 @@
         <ul class="pf-build-needs"><li>Body signals: Whoop (HRV, skin temperature, sleep stage), Apple Watch (heart rate, wrist temperature), Eight Sleep and Tempur-Pedic sleep trackers, Muse EEG when worn</li><li>Signals without wearables: thermal camera for skin temperature, mmWave radar for presence and breathing, CO2 per room</li><li>Who is where: ultra-wideband from each person&#39;s phone and watch, so every room knows who just walked in</li><li>A profile per person: comfort targets awake and asleep, learned from their own body data instead of set by hand</li><li>Rules for shared rooms: favor whoever is asleep, then give each person their own microclimate with local devices</li><li>Per-person microclimates: Eight Sleep&#39;s two bed sides, a fan aimed at one seat, a heater at another, smart vents for room-by-room HVAC</li><li>Wire in what&#39;s already built: Carrier HVAC controller, Big Ass Fans, Hue scenes, ODK shades, Carepod humidifier, Roborocks, Mac lights</li><li>Replace the asleep/awake texts with detected sleep onset and wake-up, from Eight Sleep, Whoop and EEG</li><li>Wake-up by sleep stage: Hue sunrise, shades opening, warmer room in the last light-sleep window</li><li>More to control: shower and water-heater temperature per person, air purifiers driven by PM2.5 and CO2, music for sleep onset, SimpliSafe arming when everyone&#39;s asleep, robot vacuums when nobody&#39;s home</li><li>Cleia too: patio and dog door, her own comfort while we&#39;re out</li><li>Privacy: body data stays on the home&#39;s own machines; each person can see and delete theirs</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=A%20home%20that%20reads%20the%20people%20in%20it">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Ideas</h2>
@@ -106,7 +117,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

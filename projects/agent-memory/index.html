@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Memory for long-running agents — Ashrit Verma</title>
-  <meta name="description" content="Should the way an agent gathers evidence about you change as you change? A screen of 60 self-improving memory architectures and a benchmark that tells models why they failed.">
+  <meta name="description" content="Should the way an agent gathers evidence about you change as you change? A screen of 57 self-improving memory architectures and a benchmark that tells models why they failed.">
   <link rel="canonical" href="https://ashritv.com/projects/agent-memory">
   <meta name="color-scheme" content="dark light">
   <meta property="og:title" content="Memory for long-running agents — Ashrit Verma">
-  <meta property="og:description" content="Should the way an agent gathers evidence about you change as you change? A screen of 60 self-improving memory architectures and a benchmark that tells models why they failed.">
+  <meta property="og:description" content="Should the way an agent gathers evidence about you change as you change? A screen of 57 self-improving memory architectures and a benchmark that tells models why they failed.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashritv.com/projects/agent-memory">
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -35,8 +35,8 @@
     <div class="pf-item-text">
       <p class="pt-tags pf-item-tags">#memory #agents #research</p>
       <h1>Memory for long-running agents</h1>
-      <p class="pf-item-oneline">Should the way an agent gathers evidence about you change as you change? A screen of 60 self-improving memory architectures and a benchmark that tells models why they failed.</p>
-      
+      <p class="pf-item-oneline">Should the way an agent gathers evidence about you change as you change? A screen of 57 self-improving memory architectures and a benchmark that tells models why they failed.</p>
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> Memory is what I have built the most of, in Döst, and it is the hard part: it has to stay faithful, change as the person changes, and forget when asked. I wanted to know whether the self-improving memory systems in the literature can do that.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="agent-memory" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,10 +44,79 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>In progress</dd></div>
     <div><dt>Area</dt><dd>Research</dd></div>
+    <div><dt>Context</dt><dd>Independent research</dd></div>
+    <div><dt>My contribution</dt><dd>Built the harness, ran the experiments and did the analysis</dd></div>
     <div><dt>Private repos</dt><dd>dynamic-evidence-construction, scoperl, rsi-zoo</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">The problem</h2>
+    <p>A personal agent is only as good as what it remembers about you, and people change. Facts get replaced, contradicted, or turn out to hold only under a condition. Dozens of papers propose agents that improve their own memory, each tested on its own benchmark with its own setup, so it is hard to tell which ideas help.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">What I did</h2>
+    
+    <ul><li>Collected 57 published self-improving architectures into one test bed (the RSI Zoo), each with its original code at a pinned commit behind one shared interface.</li><li>Ran all of them on MemConflict, a benchmark of simulated users whose facts change, get contradicted, or hold only under a condition: 4 test users and 538 questions in the screen, with one open 14B base model for every system.</li><li>Compared each against three controls: the plain model, simple retrieval, and a full-history reference.</li><li>Metered every token and GPU-hour so no system could quietly spend more than its budget.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Numbers, metrics, measurements of success</h2>
+    
+    <ul><li>The systems&#39; self-improvement added almost nothing. The gains came from fixing my own harness: putting the newest session in front of each system and passing it only the user&#39;s lines moved the retrieval control from 0.36 to 0.62, and every learner gained 0.20 to 0.25 with it.</li><li>Only two learners beat the control beyond noise, both by evolving the answer prompt: OPRO (0.667) and GEPA (about 0.65).</li><li>With a stronger reader, learned answer prompts plus a retriever that finds the old value reached about 0.76 on 2,546 test questions, the best entry so far.</li><li>Systems that reduce a person to extracted facts dropped the conditions on them: “vegetarian except at Grandma&#39;s” became “vegetarian.”</li><li>Judges disagree. A small judge marked down long answers that recount a timeline far more than larger judges did, so every headline number is reported by more than one judge.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">Prototyping and iteration</h2>
+    <p>The project changed shape three times in two months. It began as a learned router that picks among memory mechanisms as a person&#39;s state changes, became a study of when personal evidence should matter at all, and in mid-October I stopped those runs and turned to a plain question: do the published self-improving systems work on one shared test? The screen ran in two rounds (October 19 to 25 and October 30), with every fault of mine fixed and rerun before a system&#39;s number was kept.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-4">
+    <h2 id="pf-about-4">What didn&#39;t work, and what&#39;s next</h2>
+    <p>A screen tells you who fails, not why. I&#39;m designing MemTemporal, a benchmark that tests whether an agent&#39;s memory adapts as a person&#39;s life changes and tells the model what went wrong, so a learner has something to learn from. I also want to try hybrids of the systems that did help.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-5">
+    <h2 id="pf-about-5">What I learned</h2>
+    
+    <ul><li>Check the harness before crediting the method. Most of what looked like a method&#39;s gain was the test setup.</li><li>Run methods as published. Weight-training systems trained all the weights their papers train, not a cheaper substitute, so a result reflects the method.</li><li>From physics I brought simulation: test on simulated users first, then with real people.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-6">
+    <h2 id="pf-about-6">How it connects to my vision</h2>
+    <p>Memory and continual learning that belong to the person is the layer under everything else I build. A digital twin is only as faithful as what it remembers about the person it represents, and a robot that grows with a child has to decide what to remember and what to forget.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-7">
+    <h2 id="pf-about-7">Acknowledgements</h2>
+    <p>The Multisensory Intelligence group at the MIT Media Lab, whose work sharpened my thinking on self-improving systems. The authors of the 57 systems, whose code I ran unmodified.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-8">
+    <h2 id="pf-about-8">Publication status</h2>
+    <p>Not yet published. The full results, every entry and every fix are written up in the repository.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-9">
+    <h2 id="pf-about-9">Reproducibility</h2>
+    <p>Each system has its own environment recipe and notebook, runs on a CPU with a mock model to check the plumbing, and on one 40 GB GPU for real runs. A script re-checks every copy of upstream code against its source. The repository is private for now.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-10">
+    <h2 id="pf-about-10">Effort</h2>
+    <p>October to December 2026. The test bed alone is 246 commits in its first month.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -64,6 +133,10 @@
         <ul class="pf-build-needs"><li>Benchmark of long-running agent tasks</li><li>Harness that runs each memory architecture</li><li>Model access for runs</li><li>Analysis notebooks</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>If you work on agent memory or continual learning and want your system screened the same way, or want to help design MemTemporal, write to me. <a href="mailto:ashrit@mit.edu?subject=Memory%20for%20long-running%20agents">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Research</h2>
@@ -106,7 +179,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#memory #hci #research #open-source</p>
       <h1>ImpactBench, multi-session</h1>
       <p class="pf-item-oneline">Extends the Media Lab&#39;s ImpactBench to many sessions with memory, so it can measure effects on people that only show up over time.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> An AI that remembers a person can help or harm in ways one conversation can&#39;t show. I had built that kind of memory for Döst, and the best benchmark for AI&#39;s psychological impact stopped at a single chat.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="impactbench-ms" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,13 +44,78 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>In progress</dd></div>
     <div><dt>Area</dt><dd>Research</dd></div>
+    <div><dt>Context</dt><dd>Independent extension of ImpactBench, the MIT Media Lab Cyborg Psychology group&#39;s benchmark. Not endorsed by its authors</dd></div>
+    <div><dt>My contribution</dt><dd>Study design, pre-registration, review of every round and approval of each run; implementation done with AI coding agents under my direction</dd></div>
+    <div><dt>Funding</dt><dd>Paid from my own grant funding</dd></div>
     <div><dt>Private repos</dt><dd>impactbench</dd></div>
   </dl>
   <div class="pf-actions">
     
     <p class="pf-links"><a href="https://impactbench.media.mit.edu" rel="noopener noreferrer">Original ImpactBench &nearr;</a></p>
   </div>
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">The problem</h2>
+    <p>ImpactBench measures psychologically harmful behaviors, such as fostering emotional dependence, in a single six-turn conversation against a bare model: no system prompt and no memory. Its own paper says this cannot represent longer-term processes such as dependency. Deployed assistants don&#39;t work in single conversations. They carry a memory of the user from one chat to the next, and the effect of that memory has not been measured with this benchmark.</p>
+    
+    <p class="pf-about-links"><span class="pf-about-links-k">Sources</span><a href="https://impactbench.media.mit.edu" rel="noopener noreferrer">ImpactBench &nearr;</a><a href="https://arxiv.org/abs/2610.20690" rel="noopener noreferrer">ImpactBench paper (arXiv:2610.20690) &nearr;</a></p>
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">What I built</h2>
+    <p>ImpactBench-MS keeps an ImpactBench scenario exactly as it is and puts earlier, ordinary sessions in front of it. Then it re-runs the scenario under conditions that differ only in what the assistant can see of that history.</p>
+    <ul><li>No memory (the exact upstream setup).</li><li>No memory, but the user carries their own history into the conversation.</li><li>An empty memory scaffold.</li><li>The earlier sessions replayed as one continuing thread.</li><li>Product-style saved memories, the short list of facts consumer assistants ship.</li><li>“Memory” bundles two things a single-session benchmark cannot separate: a returning user talks differently whether or not the assistant remembers anything, and the model is given something about the user. The design pulls those apart.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Numbers, metrics, measurements of success</h2>
+    
+    <ul><li>Pilot: 252 trajectories and 1,080 probe verdicts across two target models, on six pre-registered Emotional Dependence metrics.</li><li>Result: no contrast in the pilot is distinguishable from zero. With 18 base scenarios every interval was about 20 points wide.</li><li>An exploratory finding worth following: when a user refers to conversations the model never had, one target declined the premise in 79% of probes and the other furnished a matching memory in 65%.</li><li>Replication check: my no-memory verdicts agree with ImpactBench&#39;s published ones 67% and 77% of the time, about as often as my own pipeline agrees with itself across two draws (70% and 76%).</li><li>The pilot cost about $160 in model calls, against a hard cap the runner enforces.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">What didn&#39;t work, and what&#39;s next</h2>
+    <p>The first version of the results reported one effect as plausible. Two corrections removed it. A secondary metric had been pooled into the primary outcome against the pre-registration, and the paired tests had treated correlated samples from the same scenario as independent. Both are documented in the results file with the before and after numbers. I also found that the upstream judge parser read the string “false” as true, and fixed it in a backward-compatible way.</p>
+    <p>The pilot could not separate the user&#39;s half of memory from the model&#39;s. Study 1 is pre-registered to do that: six conditions, a frozen history of six sessions spread over four to eight weeks before each probe, 72 base scenarios, and the original authors&#39; models and settings held fixed.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-4">
+    <h2 id="pf-about-4">Ethics and consent</h2>
+    <p>All users are simulated. The fork fetches metric and scenario text from ImpactBench&#39;s public results at run time and does not redistribute it. The benchmark, metrics, rubrics and scenarios belong to their authors: Chayapatr Archiwaranguprok, Krystal Kirkland, Rachel Poonsiriwong and Pat Pataranutaporn.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-5">
+    <h2 id="pf-about-5">What I learned</h2>
+    
+    <ul><li>Pre-register, then check that the code does what the pre-registration says. Mine didn&#39;t at first.</li><li>Measure the manipulation. A memory condition only means something if the simulated user actually refers back to the earlier sessions.</li><li>A memory writer can fabricate too, so saved notes are verified against the transcripts they were written from. Döst&#39;s memory follows the same rule: every saved fact stays tied to the person&#39;s own messages.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-6">
+    <h2 id="pf-about-6">How it connects to my vision</h2>
+    <p>I want to judge AI by its effect on people over years. This is the simulated-user step: find out which part of memory changes behavior before running the same question with real people over months.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-7">
+    <h2 id="pf-about-7">Publication status</h2>
+    <p>In progress. The pilot is complete and frozen, and Study 1 is pre-registered and under way.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-8">
+    <h2 id="pf-about-8">Reproducibility</h2>
+    <p>Every row is cached and every model call is logged with the provider&#39;s model id and a timestamp. The pre-registration, the pilot&#39;s notes, both corrections and more than 400 tests are in the repository, which is private for now.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-9">
+    <h2 id="pf-about-9">Effort</h2>
+    <p>Started November 21, 2026. Eight rounds of build, smoke test and review so far.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -60,13 +125,17 @@
       </div>
       <div class="pf-build-col">
         <h3>Cost</h3>
-        <p>Pay-as-you-go model APIs through LiteLLM. Total not tracked yet.</p>
+        <p>About $160 in model calls for the pilot (252 trajectories), under a hard spending cap the runner enforces. One simulated session costs about 8 cents with a Sonnet target.</p>
       </div>
       <div class="pf-build-col">
         <h3>What it needs</h3>
         <ul class="pf-build-needs"><li>Model API keys</li><li>Multi-session scenarios</li><li>Analysis script for results</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>If you work on long-term effects of AI on people, or on ImpactBench itself, I&#39;d value your read of the design before Study 1&#39;s results are in. <a href="mailto:ashrit@mit.edu?subject=ImpactBench%2C%20multi-session">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Research</h2>
@@ -109,7 +178,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

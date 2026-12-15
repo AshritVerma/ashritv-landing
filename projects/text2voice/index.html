@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#music #ml</p>
       <h1>text2voice</h1>
       <p class="pf-item-oneline">Describe an instrument in words and get a playable patch in Logic Pro; feed it a sample and get the description back.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> When I produce, I know the sound I want before I know which instrument or plugin makes it. I wanted to describe it instead of hunting for it.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="text2voice" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,10 +44,30 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>In progress</dd></div>
     <div><dt>Area</dt><dd>Tools</dd></div>
+    <div><dt>Context</dt><dd>Independent</dd></div>
     <div><dt>Private repos</dt><dd>text2voice</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it does</h2>
+    <p>Type a description and get a playable instrument in Logic Pro: a patch, not an audio file. Give it a recorded note and get back a description of the instrument. Here “voice” means an instrument voice, the way a synthesizer uses the word.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">Numbers, metrics, measurements of success</h2>
+    <p>The round trip is the measure of quality: sample, then text, then a rebuilt instrument, compared with the original. Evaluations gate every feature, with a second model as the listening judge. Measured in October 2026, the median time from the command to a saved patch was 7.6 seconds with the server warm.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Where it comes from</h2>
+    <p>The idea of sound as a recipe, from synthesizer cookbooks and FM synthesis recipes.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -64,6 +84,10 @@
         <ul class="pf-build-needs"><li>Logic Pro</li><li>Surge XT synth</li><li>Round-trip benchmark</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=text2voice">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Tools</h2>
@@ -106,7 +130,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

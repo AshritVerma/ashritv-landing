@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#startup #ml</p>
       <h1>Hindsight</h1>
       <p class="pf-item-oneline">Long-form video analysis that decides which footage is worth keeping, starting with police body cams and wet-lab cameras.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> Body cameras and lab cameras record far more than anyone can watch. What gets kept, what gets deleted and what can be found later are decided by tagging habits and storage bills. I wanted those decisions to be made on the footage itself, and to be checkable.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="hindsight" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,19 +44,53 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Pre-launch</dd></div>
     <div><dt>Area</dt><dd>Products</dd></div>
+    <div><dt>Context</dt><dd>Independent venture, pre-launch</dd></div>
+    <div><dt>My contribution</dt><dd>Founder. Built the site, its in-browser demos and the evidence-map demo</dd></div>
+    <div><dt>Funding</dt><dd>Self-funded</dd></div>
     <div><dt>Private repos</dt><dd>hindsight-site</dd></div>
   </dl>
   <div class="pf-actions">
     
     <p class="pf-links"><a href="https://hindsightevidence.com" rel="noopener noreferrer">hindsightevidence.com &nearr;</a></p>
   </div>
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it does</h2>
+    <p>Two pieces so far. The first is retention for body-worn camera video: deciding which footage is worth keeping, and proving what was deleted. The second is an evidence map for civilian oversight: every camera in a case on one clock, the audio transcribed and searchable, moments that match allegation types flagged for a person to check, and a plain list of what the footage does not contain.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">How it works</h2>
+    
+    <ul><li>Triage: samples frames and audio from a video, scores segments and assigns retention tiers.</li><li>Retention simulator: compares officer tagging, keep-everything and tiered retention on a simulated department.</li><li>Deletion receipts: a SHA-256 hash chain signed with an ECDSA key, which you can tamper with and re-verify.</li><li>Miss-rate audit: random review of low-ranked footage, with 95% confidence intervals.</li><li>Shared key custody: AES-256-GCM with a 2-of-3 Shamir split.</li><li>Evidence map: reads each body camera&#39;s on-frame clock and serial number, aligns cameras by sliding one camera&#39;s sound against another&#39;s, finds each camera&#39;s switch-on moment, and transcribes locally with Whisper, keeping the model&#39;s confidence for every word.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Numbers, metrics, measurements of success</h2>
+    <p>The evidence-map demo runs on two public NYPD releases, with two and four cameras. Clock differences between cameras in the same room came out between 0.07 and 0.26 seconds. Everything on the page separates what is measured from the files from what is a model&#39;s suggestion.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">Ethics and consent</h2>
+    
+    <ul><li>The demo uses only footage a department has already released publicly. Nothing uses agency data.</li><li>Nothing on the page is a finding. Each flag is a timestamp for a person to check.</li><li>In the critical-incident release, the picture stays covered until you choose to see it.</li><li>Every site demo runs in the browser with no server, so a video you try never leaves your computer.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-4">
+    <h2 id="pf-about-4">What&#39;s next</h2>
+    <p>First pilots. The site takes pilot requests.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
-        <ul class="pf-build-stack"><li>HTML site</li></ul>
+        <ul class="pf-build-stack"><li>HTML and JavaScript (in-browser demos)</li><li>WebCrypto</li><li>Python</li><li>Whisper large-v3 (local)</li></ul>
       </div>
       <div class="pf-build-col">
         <h3>Cost</h3>
@@ -67,6 +101,10 @@
         <ul class="pf-build-needs"><li>Long-form video ingestion</li><li>Model that flags which clips to keep</li><li>Storage plan for kept footage</li><li>First customers (body cams, lab cams)</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>If you work in civilian oversight, public defense or a lab that records everything, I&#39;d like to run a pilot with you. <a href="mailto:ashrit@mit.edu?subject=Hindsight">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Products</h2>
@@ -109,7 +147,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

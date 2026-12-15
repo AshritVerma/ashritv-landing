@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -44,12 +44,40 @@
     <div><dt>Years</dt><dd>2024–2025</dd></div>
     <div><dt>Status</dt><dd>Done</dd></div>
     <div><dt>Area</dt><dd>Physics</dd></div>
+    <div><dt>Context</dt><dd>MIT Research Laboratory of Electronics, Vladan Vuletić&#39;s group, in collaboration with QuEra; Research Support Associate, June 2024 to May 2025</dd></div>
+    <div><dt>My contribution</dt><dd>Built the 420 nm laser setup and reworked the experiment-control software</dd></div>
+    <div><dt>Funding</dt><dd>Lab-funded</dd></div>
   </dl>
   <div class="pf-actions">
     
     <p class="pf-links"><a href="https://github.com/AshritVerma/Rydberg_userlib" rel="noopener noreferrer">Rydberg_userlib &nearr;</a><a href="https://github.com/AshritVerma/labscript-testbed" rel="noopener noreferrer">labscript-testbed &nearr;</a><a href="https://github.com/AshritVerma/labscript" rel="noopener noreferrer">labscript &nearr;</a><a href="https://github.com/AshritVerma/blacs" rel="noopener noreferrer">blacs &nearr;</a><a href="https://github.com/AshritVerma/runmanager" rel="noopener noreferrer">runmanager &nearr;</a><a href="https://github.com/AshritVerma/runviewer" rel="noopener noreferrer">runviewer &nearr;</a><a href="https://github.com/AshritVerma/lyse" rel="noopener noreferrer">lyse &nearr;</a><a href="https://github.com/AshritVerma/labscript-utils" rel="noopener noreferrer">labscript-utils &nearr;</a><a href="https://github.com/AshritVerma/labscript-devices" rel="noopener noreferrer">labscript-devices &nearr;</a><a href="https://github.com/AshritVerma/labscript-suite-dummy" rel="noopener noreferrer">labscript-suite-dummy &nearr;</a></p>
   </div>
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">The problem</h2>
+    <p>A neutral-atom quantum computer holds its qubits as arrays of single atoms and drives them to Rydberg states with lasers. That needs laser light with very low phase noise, and control software fast enough to keep reloading and re-sorting atoms so the array stays full while it runs.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">What I did</h2>
+    
+    <ul><li>Designed and built the optical setup for a 420 nm laser, locked to a high-finesse cavity (finesse about 40,000) for sub-kilohertz linewidth stability, with double-passed modulation and feedforward correction to suppress phase noise.</li><li>Re-engineered the BLACS control software, cutting overhead per experimental shot from 1.5 seconds to 250 milliseconds by redesigning its state machine, running more workers concurrently and reducing reliance on the interface thread.</li><li>Overlapped two sets of optical traps by fitting 2D Gaussian profiles to camera images and correcting the offsets.</li><li>Rewired the control cards with twisted pairs, improving signal-to-noise by an order of magnitude.</li><li>Worked with QuEra on the design of a next-generation machine built for continuous operation.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Evidence</h2>
+    <p>Acknowledged for technical assistance in Qiu et al., “Loading and Imaging Atom Arrays via Electromagnetically Induced Transparency,” PRX Quantum 7, 020358 (2026).</p>
+    
+    <p class="pf-about-links"><span class="pf-about-links-k">Sources</span><a href="https://doi.org/10.1103/fd15-4g1n" rel="noopener noreferrer">Qiu et al., PRX Quantum (2026) &nearr;</a></p>
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">What I learned</h2>
+    <p>Dead time adds up. A second and a half of overhead per shot looks small until you run a scan of thousands of shots. In both physics labs I also worked directly with an industry partner, which is why I care that what I build reaches the people deploying it.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -66,6 +94,10 @@
         <ul class="pf-build-needs"><li>Neutral-atom experiment</li><li>420 nm laser optics</li><li>labscript control system</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=Neutral-atom%20control%20and%20420%20nm%20optics">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Physics</h2>
@@ -108,7 +140,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

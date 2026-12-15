@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#memory #agents #research</p>
       <h1>RSI Zoo</h1>
       <p class="pf-item-oneline">A test bed of self-improving memory architectures, each runnable on the same tasks, used to screen which ones adapt when a person&#39;s life changes.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> I couldn&#39;t compare self-improving agents by reading their papers. Each used its own benchmark, base model and budget. I needed them all runnable on the same tasks.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="rsi-zoo" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,26 +44,57 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Screen complete</dd></div>
     <div><dt>Area</dt><dd>Research</dd></div>
+    <div><dt>Context</dt><dd>Independent research; the test bed behind my memory work</dd></div>
+    <div><dt>My contribution</dt><dd>Built the test bed, the adapters and the harness</dd></div>
     <div><dt>Private repos</dt><dd>rsi-zoo</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it is</h2>
+    <p>57 self-improving architectures, each ready to run: its original code at a pinned commit, a description, a prerequisites file, an environment recipe, an adapter that implements one shared interface, and its own notebook. Attaching a new benchmark is one cell in any system&#39;s notebook.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">How it works</h2>
+    
+    <ul><li>The harness gives a system the improve and select splits to learn from, snapshots and hashes what it learned, then has it answer the test split once. Online learners instead answer in order and see only label-free feedback.</li><li>The base model sits behind a meter that counts every token per phase and stops the improve phase at the budget, counting requests still in flight so parallel workers cannot run past it.</li><li>Upstream code is never edited in place. Adapters configure or patch it at runtime, and a script catches drift from the original.</li><li>One environment per system, because dependencies conflict across the zoo. One base model for all of them, unless a system needs its own checkpoint.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Numbers, metrics, measurements of success</h2>
+    <p>All 57 systems were screened on MemConflict in two rounds in October 2026. The headline: the gains came from fixing the harness, and the systems&#39; self-improvement parts added almost nothing. The details are on the memory page.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">Reproducibility</h2>
+    <p>Every system runs top to bottom from its notebook, on Colab or a GPU machine. Systems whose upstream has no license file are linked, not copied, and a few with no public code are my reimplementations, marked as such.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
+        <ul class="pf-build-stack"><li>Python</li><li>vLLM</li><li>Qwen2.5-14B-Instruct</li><li>Jupyter</li><li>Google Colab</li></ul>
       </div>
       <div class="pf-build-col">
         <h3>Cost</h3>
-        <p class="pf-build-tbd">To be added.</p>
+        <p>GPU time and model tokens, both metered per run. Total not tracked yet.</p>
       </div>
       <div class="pf-build-col">
         <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
+        <ul class="pf-build-needs"><li>One 40 GB GPU for real runs (a CPU and a mock model for dry runs)</li><li>A benchmark to attach</li><li>Per-system environments</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=RSI%20Zoo">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Research</h2>
@@ -106,7 +137,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

@@ -259,6 +259,16 @@ body.page-projects a { color: inherit; }
 .pf-about-sec p { margin: 0 0 .9rem; }
 .pf-about-sec ul { margin: 0; padding-left: 1.2rem; }
 .pf-about-sec li { margin-bottom: .45rem; }
+.pf-about-sec ul + p { margin-top: .9rem; }
+.pf-about-sec li::marker { color: var(--pf-accent); }
+.pf-about-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; margin: 1rem 0 0 !important; font-size: .9rem !important; }
+.pf-about-links-k { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.pf-about-links a { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--rule); }
+.pf-about-links a:hover { text-decoration-color: var(--pf-accent); color: var(--pf-accent); }
+.pf-collab { margin: 2.5rem 0 1rem; padding: 2rem 0 0; border-top: 1px solid var(--rule); }
+.pf-collab h2 { font-family: var(--mh-display); font-weight: 700; font-size: 1.5rem; margin: 0 0 .7rem; }
+.pf-collab p { font-size: 1.02rem; line-height: 1.6; max-width: 68ch; margin: 0; }
+.pf-collab a { color: var(--pf-accent); }
 
 /* ── Home (/) ── the same black-and-white look, set as an introduction:
    big name, a short intro, a few project tiles, Jarvis Voice, background. */

@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#agents</p>
       <h1>Campus Digest</h1>
       <p class="pf-item-oneline">A weekly email of every MIT and TNT event from my agent&#39;s own mailbox, with one-click calendar adds and a day-before nudge.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> MIT&#39;s event calendar lists everything and I was missing most of it. I wanted the whole week in one email, from my agent, with one click to put an event on my calendar.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="campus-digest" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,10 +44,31 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Live</dd></div>
     <div><dt>Area</dt><dd>Tools</dd></div>
+    <div><dt>Context</dt><dd>Independent</dd></div>
+    <div><dt>My contribution</dt><dd>Product decisions and direction; implementation with AI coding agents</dd></div>
     <div><dt>Private repos</dt><dd>campus-digest</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it does</h2>
+    <p>Every week it fetches MIT&#39;s campus calendar and a calendar of Boston startup events, merges them so an event both list appears once, and sends an email digest from my agent&#39;s own mailbox. Each event has a one-click calendar add, and events I mark as interesting get a nudge the day before.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">What didn&#39;t work</h2>
+    
+    <ul><li>The calendar&#39;s end date is exclusive. Off by one and every digest silently loses its Saturday.</li><li>Recurring events repeat the same id once per occurrence, so a weekly meeting showed up seven times until they were grouped.</li><li>Unknown query parameters are silently ignored and return an unfiltered feed that looks like success.</li><li>In late October 2026 the calendar changed its certificate chain and two digests never sent. It now trusts exactly that one root, checked by hash, for that one site.</li><li>The cloud schedule silently stopped in November, so the weekly run moved to my own machine, with a check that the digest actually arrived.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Ethics and consent</h2>
+    <p>Mail goes through an alias relay, so the mail provider never learns the real destination address. The repository contains no personal data.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -64,6 +85,10 @@
         <ul class="pf-build-needs"><li>MIT event sources</li><li>Sending address</li><li>Weekly schedule</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=Campus%20Digest">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Tools</h2>
@@ -106,7 +131,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

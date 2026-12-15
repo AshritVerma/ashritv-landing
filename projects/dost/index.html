@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -44,6 +44,9 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>In daily use</dd></div>
     <div><dt>Area</dt><dd>Products</dd></div>
+    <div><dt>Context</dt><dd>Independent venture</dd></div>
+    <div><dt>My contribution</dt><dd>Founder. Designed and built the memory, the texting and voice agents, and the evaluation loops</dd></div>
+    <div><dt>Funding</dt><dd>Self-funded, with non-equity support through Y Combinator Startup School and Prod</dd></div>
     <div><dt>Private repos</dt><dd>imessage-mcp</dd></div>
   </dl>
   <div class="pf-actions">
@@ -56,16 +59,19 @@
     <p>In 2023 the US Surgeon General called loneliness an epidemic, with about half of US adults reporting it. Most people aren&#39;t short of people. They drift: friendships fade when no one reaches out, family ties thin across distance and generations, and families who move between countries lose the language that held them together.</p>
     <p>The tools we talk through are built to keep us in the app, and the fastest-growing AI products are companions that stand in for people. Döst does the opposite: it remembers what matters about the people in your life and nudges you back toward them.</p>
     
+    
   </section>
   <section class="pf-about-sec" aria-labelledby="pf-about-1">
     <h2 id="pf-about-1">What it does</h2>
     
     <ul><li>Remembers each relationship. It reads back through your message history and builds a living memory of every relationship, so you never have to log anything.</li><li>Notices who you&#39;ve drifted from. When you haven&#39;t talked to a friend in months, it suggests you reach out.</li><li>Finds time to meet. When someone wants to get together, it checks your calendar and proposes times that work.</li><li>Bridges language. It reads Hindi, so I can talk with my mother in the language I lost growing up.</li></ul>
+    
   </section>
   <section class="pf-about-sec" aria-labelledby="pf-about-2">
     <h2 id="pf-about-2">How it&#39;s built</h2>
     <p>A memory architecture that learns what matters in each relationship over months, instead of piling up notes. Each person gets their own private machine and model, and can see and control everything it knows. You choose how much autonomy it gets: memory only, drafts you approve, or full replies.</p>
     <p>Every day an evaluator reviews what went well and what didn&#39;t, and the system improves itself for the next day. It works for one person alone and gets stronger when both sides of a friendship use it.</p>
+    
     
   </section>
   <section class="pf-about-sec" aria-labelledby="pf-about-3">
@@ -73,11 +79,57 @@
     <p>Döst runs every day on my iMessage, with WhatsApp next. Everyone whose messages it reads has consented. It has served me, my friends, my family, and their families, and their feedback shaped its core design.</p>
     <p>Next is a co-designed pilot with about 30 MIT students, especially graduate and international students far from home. Success is measured in human contact, not time spent with the AI:</p>
     <ul><li>Reconnections with people you hadn&#39;t talked to in 60+ days</li><li>In-person meetups arranged</li><li>Loneliness (UCLA Loneliness Scale) and closeness ratings before, during, and after</li><li>Whether people talk more with each other, not more with the AI</li></ul>
+    
   </section>
   <section class="pf-about-sec" aria-labelledby="pf-about-4">
     <h2 id="pf-about-4">Principles</h2>
     
     <ul><li>Consent first: contacts can opt out, and memory stays visible to and deletable by the user.</li><li>Closeness, not engagement: if time with the AI rises without more human contact, the design changes.</li><li>Care with people: it never suggests reconnecting with someone you&#39;ve distanced yourself from, and it points to real support rather than acting as a therapist.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-5">
+    <h2 id="pf-about-5">Why this, why then</h2>
+    <p>Döst started with my mother. We had been seeing each other less since I moved away for college, and the language we shared at home was slipping away from me. It began as a texting avatar with rules written into it, the first being that it can text on my behalf, but only I can commit. I had just found that AI let me build in a weekend what physics took years to deliver, so I started building for the people closest to me. I deploy nothing I would not give them first.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-6">
+    <h2 id="pf-about-6">What exists, and what&#39;s different</h2>
+    
+    <ul><li>Companion apps give you someone new to talk to. Döst&#39;s job is to send you back to the people you already love.</li><li>Contact managers ask you to log every interaction yourself. Döst reads the history you already have.</li><li>Assistants with memory remember you. Döst keeps a separate memory for each relationship, and every saved fact stays tied to the person&#39;s own messages.</li><li>If you already keep context in another AI tool, that memory plugs straight in through the Model Context Protocol.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-7">
+    <h2 id="pf-about-7">Prototyping and iteration</h2>
+    <p>It grew out of Jarvis, a self-hosted agent stack I ran on a Mac mini, then became a texting avatar, then a product. It now runs for ten people across my friends and family. It was extended to voice: it answers and places calls from the user&#39;s own number in their cloned voice, including English–Hindi code-switching. Daily, weekly and monthly evaluator loops review what went well and what didn&#39;t and improve it for the next day, and it fails over across several machines. The current codebase has 125 commits since mid-November 2026.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-8">
+    <h2 id="pf-about-8">What didn&#39;t work, and what&#39;s next</h2>
+    <p>The first version planned my roommate&#39;s surprise birthday party, and the surprise worked. It handled the rides, the reservation and the food allergies. It also took over the group chat: once my friends realized part of “me” was an AI, the conversation drifted from my roommate to the novelty of a machine. It completed its task and missed the point of the group.</p>
+    <p>It has also broken my first rule once, making a commitment in my name. And it has a business problem I think is the right one to have: the better it works, the less people should need it.</p>
+    <p>The study I want to run next: consenting families and friend groups, Döst varying when it acts and whether it marks its words, measured by whether people talk to each other more and to it less.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-9">
+    <h2 id="pf-about-9">What I don&#39;t know yet</h2>
+    <p>Whether relationships that an AI helps along are the same as ones that develop slowly between two people. Döst gets me deeper into a relationship in much less time. I don&#39;t know if something about relationships needs the time.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-10">
+    <h2 id="pf-about-10">How it connects to my vision</h2>
+    <p>Döst gave me my second research question: when should an AI act for someone, and when should it hand the moment back? My rules described the AI, not what it did to the people around it. That gap is what I want to study, and it needs longer studies than a company is paid to run.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-11">
+    <h2 id="pf-about-11">Acknowledgements</h2>
+    <p>My mother, its first user. The friends and family who use it and tell me when it gets things wrong. Deb Roy, who called its design principles important and under-explored.</p>
+    
+    
   </section>
 </div>
   <section class="pf-build" aria-labelledby="pf-build-h">
@@ -96,6 +148,10 @@
         <ul class="pf-build-needs"><li>Mac with Messages and Full Disk Access</li><li>Claude with the MCP connected</li><li>Contact profiles that build over time</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>If you&#39;d try Döst with your own family or friend group, or you study relationships and want to measure what it does to them, I&#39;d like to hear from you. <a href="mailto:ashrit@mit.edu?subject=D%C3%B6st">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Products</h2>
@@ -138,7 +194,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

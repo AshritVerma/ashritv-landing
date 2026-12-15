@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#neuro #music #open-source</p>
       <h1>brAIn-music</h1>
       <p class="pf-item-oneline">Live music and visuals from your brain: a Muse 2 EEG headset steering Lyria RealTime and a GLSL visualizer in one process.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> AI tools separated writing software from years of training. I wanted to try the same for music: let someone shape a piece with what their brain is doing, before they can play an instrument.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="brain-music" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,12 +44,52 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Working demo</dd></div>
     <div><dt>Area</dt><dd>Research</dd></div>
+    <div><dt>Context</dt><dd>MIT Media Lab, under the mentorship of Joe Paradiso and Jordan Rudess</dd></div>
+    <div><dt>My contribution</dt><dd>Designed and built the whole pipeline</dd></div>
   </dl>
   <div class="pf-actions">
     
     <p class="pf-links"><a href="https://github.com/AshritVerma/brAIn-music" rel="noopener noreferrer">brAIn-music &nearr;</a></p>
   </div>
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">The idea</h2>
+    <p>Decouple musical ideation from execution. A performer wears an EEG headset and steers a generative music model live, so the music follows their state instead of their hands.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">How it works</h2>
+    
+    <ul><li>One Python process reads EEG from a Muse 2 over Bluetooth, generates continuous music with Google&#39;s Lyria RealTime, and renders visuals in a browser tab with a Three.js shader. One text prompt at the start drives both.</li><li>Brain features (alpha, beta, theta and left-right asymmetry) and the music&#39;s own audio features modulate the picture in real time. About every 24 seconds the image evolves based on where the brain has been drifting.</li><li>You can change the prompt mid-session and the music crossfades to it over about 16 seconds.</li><li>No DAW, no MIDI and no separate services. Keeping it in one process keeps the loop from scalp to sound tight enough to feel responsive.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Prototyping and iteration</h2>
+    <p>The first design sent EEG features to Logic Pro as MIDI. That path never worked. I rebuilt it around a generative model that takes continuous control, which is the version that runs. The public repository has 94 commits since May 2026.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">What didn&#39;t work, and what&#39;s next</h2>
+    <p>The Muse 2 is a consumer headset. A blink or a jaw clench can swamp the signal, and the naive mapping made the music lurch on artifacts. The fixes were an 8-second baseline calibration, blink and jaw-clench triggers with live threshold tuning, and per-band sensitivity controls.</p>
+    <p>Next I want to record EEG while I produce in Logic, capturing both what I make and the brain signal, and then write a short piece performed with neural data modulating its automation. The larger idea is perception inversion: one live performance, many listeners in headsets, and a different stream for each of them.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-4">
+    <h2 id="pf-about-4">Reproducibility</h2>
+    <p>The code is public. A simulated-EEG mode runs the whole pipeline without a headset. Real use needs a Muse 2 and a Gemini API key with access to Lyria RealTime.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-5">
+    <h2 id="pf-about-5">Acknowledgements</h2>
+    <p>Jordan Rudess and Joe Paradiso, who mentored the project.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -66,6 +106,10 @@
         <ul class="pf-build-needs"><li>Muse 2 EEG headset</li><li>Google API key for Lyria RealTime</li><li>Browser for the visualizer</li><li>Speakers or headphones</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>If you make EEG hardware, or you&#39;re a musician who wants to perform with one, I&#39;d like to build the next version with you. <a href="mailto:ashrit@mit.edu?subject=brAIn-music">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Research</h2>
@@ -108,7 +152,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

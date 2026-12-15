@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#quantum #hardware</p>
       <h1>Automated fiber coupling</h1>
       <p class="pf-item-oneline">Automated fiber alignment for the ion-trap network.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> Coupling single photons into an optical fiber by hand is slow, and the alignment drifts. An entanglement experiment can only run as fast as its link stays aligned.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="fiber" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,12 +44,34 @@
     <div><dt>Years</dt><dd>2023</dd></div>
     <div><dt>Status</dt><dd>Done</dd></div>
     <div><dt>Area</dt><dd>Physics</dd></div>
+    <div><dt>Context</dt><dd>Duke Quantum Center, Chris Monroe&#39;s group</dd></div>
+    <div><dt>My contribution</dt><dd>Designed, built and integrated it</dd></div>
+    <div><dt>Funding</dt><dd>Lab-funded</dd></div>
   </dl>
   <div class="pf-actions">
     
     <p class="pf-links"><a href="https://github.com/AshritVerma/fiberocktis" rel="noopener noreferrer">fiberocktis &nearr;</a></p>
   </div>
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">How it works</h2>
+    <p>I assembled a test breadboard replica of the main experiment to find the best optics and actuator configuration, then wrote a scanning algorithm with deterministic optimization that finds and holds the coupling automatically. It runs inside the lab&#39;s ARTIQ control software with a graphical interface.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">Evidence</h2>
+    <p>Credited in Jameson O&#39;Reilly&#39;s Duke PhD dissertation (2024) as “a crucial script for automatic fiber coupling,” and part of the setup behind the lab&#39;s 250(8) Hz entanglement result.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Acknowledgements</h2>
+    <p>Aniket Dalvi in Kenneth Brown&#39;s group helped bring it into the lab&#39;s control system.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -66,6 +88,10 @@
         <ul class="pf-build-needs"><li>Motorized fiber mounts</li><li>Power meter</li><li>Control software</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=Automated%20fiber%20coupling">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Physics</h2>
@@ -108,7 +134,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#home #hardware</p>
       <h1>Home automation stack</h1>
       <p class="pf-item-oneline">An HVAC controller that steers both Carrier systems from room sensors, plus robot-vacuum, shade and light scenes switched by texting myself awake or asleep.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> A thermostat measures the air around the thermostat. I wanted the rooms we sit and sleep in to be the target.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="home" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,10 +44,31 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>In daily use</dd></div>
     <div><dt>Area</dt><dd>Tools</dd></div>
+    <div><dt>Context</dt><dd>Independent; runs my own home</dd></div>
+    <div><dt>My contribution</dt><dd>Design decisions and direction; implementation with AI coding agents</dd></div>
     <div><dt>Private repos</dt><dd>carrier-hvac, roborock-monitor</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">How it works</h2>
+    
+    <ul><li>A controller runs every 60 seconds and steers two heating and cooling systems from a schedule.</li><li>Sensor steering aims each floor at a room sensor instead of the thermostat, by offsetting the setpoint by the measured difference between the two, limited to a few degrees and changed slowly.</li><li>A feedback guard backs the setpoint off as soon as the room passes its target, so the lag doesn&#39;t overshoot.</li><li>If a sensor goes stale it falls back to the thermostat&#39;s own reading and texts me.</li><li>A change made at the wall or in the app wins until the next schedule block, and a service mode stops the controller from sending anything during a technician&#39;s visit.</li><li>Scenes for the robot vacuums, shades and lights switch when I text myself that I&#39;m awake or asleep.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">Effort</h2>
+    <p>More than 200 commits since November 18, 2026.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">How it connects to my vision</h2>
+    <p>It is the first piece of a home that responds to the people in it, not to a number on a wall.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -64,6 +85,10 @@
         <ul class="pf-build-needs"><li>Carrier HVAC account</li><li>Roborock vacuums</li><li>Always-on Mac</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=Home%20automation%20stack">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Tools</h2>
@@ -106,7 +131,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

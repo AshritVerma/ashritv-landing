@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#agents #voice</p>
       <h1>callpilot</h1>
       <p class="pf-item-oneline">An AI that makes and answers phone calls for you: phone menus, hold music and real conversations, with a swappable voice engine and an eval harness that scores every engine on the same calls.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> A lot of small errands are a phone call nobody wants to make: a pharmacy, a plumber, a claims line with a long hold. I wanted an agent that could make the call and come back with the answer.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="callpilot" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,10 +44,50 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>In daily use</dd></div>
     <div><dt>Area</dt><dd>Products</dd></div>
+    <div><dt>Context</dt><dd>Independent; the voice side of Döst</dd></div>
+    <div><dt>My contribution</dt><dd>Designed and built it</dd></div>
+    <div><dt>Funding</dt><dd>Self-funded</dd></div>
     <div><dt>Private repos</dt><dd>callpilot, voicecheck</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it does</h2>
+    <p>It makes phone calls for you. It navigates phone menus, waits on hold, talks to the person who picks up, and comes back with a structured outcome: confirmation numbers, times, names. You can start a call from Claude, from a small web dashboard or from the terminal, and it can answer incoming calls too. Calls show your own number and use your own cloned voice.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">What exists, and what&#39;s different</h2>
+    <p>AI calling services exist. What I wanted was a voice engine I could swap: every engine takes the same audio in and gives the same audio out, so a new vendor is one file. An evaluation harness runs every engine through the same simulated calls, so they can be compared on success, speed and cost.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">How it works</h2>
+    <p>Most of the engineering is in the places a real phone line breaks a language model.</p>
+    <ul><li>Keypad tones. Phone streams can&#39;t send touch-tones directly, so it plays them in-band as audio. If a menu loops, it re-presses as a network tone, remembers which numbers need that, and stops a call that only ever reached a looping menu from counting as reached.</li><li>Ringing. After a key press, the line is silent or ringing. Left alone in that silence, a model will write the other side&#39;s greeting itself, answer it and report the person as real. Nothing the agent says is sent until something is actually heard.</li><li>Voicemail. A set message is made in the agent&#39;s voice as the call starts and played word for word at the tone, phone numbers digit by digit.</li><li>Last words. It waits until its final line has fully played before hanging up.</li><li>Reports. A report is checked against the transcript before it is sent. If it names someone only the agent itself named, it is rewritten from what the other side actually said.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">Prototyping and iteration</h2>
+    <p>155 commits between November 17 and December 14, 2026. Failed calls become replay cases with both sides of the conversation, so a fix can be checked against the call that exposed the problem. It was first built around me, then reworked so it runs for any owner from a profile.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-4">
+    <h2 id="pf-about-4">What I learned</h2>
+    <p>A voice agent&#39;s hardest failures are about timing and silence, not language. And a model&#39;s own report of a call is not evidence. It has to be checked against what was actually said.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-5">
+    <h2 id="pf-about-5">How it connects to my vision</h2>
+    <p>It carries the same per-person memory as Döst from text into voice. It is also where I think hardest about when an AI should speak for someone.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -64,6 +104,10 @@
         <ul class="pf-build-needs"><li>Twilio number</li><li>Speech-to-text and voice API keys</li><li>Model API keys</li><li>Eval harness for call quality</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=callpilot">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Products</h2>
@@ -106,7 +150,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

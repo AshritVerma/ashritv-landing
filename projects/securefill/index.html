@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#privacy #agents #mac</p>
       <h1>SecureFill</h1>
       <p class="pf-item-oneline">Lets AI agents fill your SSN or bank details into a form without ever seeing them.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> While an agent was filing my dog&#39;s insurance claim, the form asked for my SSN and bank numbers, and the agent correctly refused to type them. That is the right behavior, and it means the task can&#39;t finish. I wanted a way for it to finish without the model ever seeing the values.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="securefill" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,16 +44,44 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>MVP</dd></div>
     <div><dt>Area</dt><dd>Products</dd></div>
+    <div><dt>Context</dt><dd>Independent</dd></div>
+    <div><dt>My contribution</dt><dd>Research, design and build direction; implementation with AI coding agents</dd></div>
+    <div><dt>Funding</dt><dd>Self-funded</dd></div>
     <div><dt>Private repos</dt><dd>securefill</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">The problem</h2>
+    <p>Agents can now fill in forms, but the most useful forms ask for the most sensitive data. As of November 2026, everything that exists covers logins only, cloud browsers only, or payments at merchants that adopt new token protocols. Nothing fills an SSN or a bank number into an arbitrary web form or a native app while keeping it from the model.</p>
+    
+    <p class="pf-about-links"><span class="pf-about-links-k">Sources</span><a href="https://1password.com/blog/1password-for-claude" rel="noopener noreferrer">1Password for Claude &nearr;</a><a href="https://bitwarden.com/blog/introducing-agent-access-sdk/" rel="noopener noreferrer">Bitwarden Agent Access SDK &nearr;</a><a href="https://openai.com/index/introducing-operator/" rel="noopener noreferrer">OpenAI Operator takeover mode &nearr;</a></p>
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">How it works</h2>
+    
+    <ul><li>The agent calls one tool with an opaque handle. There is no tool that reads a value.</li><li>A local broker checks the destination and the field, then asks you to approve with Touch ID.</li><li>It reads the value from 1Password and types it straight into the form, masking it on screen.</li><li>The agent gets back a status, never the value.</li><li>Works in Chrome and Comet through an extension, and in native macOS apps, including iPhone Mirroring, through keystrokes.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Prototyping and iteration</h2>
+    <p>I started by surveying what exists and wrote a plan before any code. The decision was to integrate with an existing password manager, not build a vault. The macOS MVP was built in the week of November 17, 2026, with red-team tests that try to get a web page to trick the broker.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">What&#39;s next</h2>
+    <p>Document uploads, one-time codes, checks before a form is submitted, a menu-bar settings UI, and a signed download.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
-        <ul class="pf-build-stack"><li>Swift</li><li>TypeScript</li><li>Model Context Protocol</li></ul>
+        <ul class="pf-build-stack"><li>Swift</li><li>TypeScript</li><li>Model Context Protocol</li><li>1Password</li><li>Touch ID</li><li>Chrome extension</li></ul>
       </div>
       <div class="pf-build-col">
         <h3>Cost</h3>
@@ -64,6 +92,10 @@
         <ul class="pf-build-needs"><li>Mac app that holds sensitive values</li><li>MCP server agents call</li><li>User approval step for each fill</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=SecureFill">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Products</h2>
@@ -106,7 +138,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

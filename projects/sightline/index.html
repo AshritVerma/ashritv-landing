@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#mac #reverse-engineering</p>
       <h1>Sightline</h1>
       <p class="pf-item-oneline">Free macOS display control: HDR and refresh-rate coupling, modes, DDC, presets and virtual HiDPI displays.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> My monitor needs a different refresh rate with HDR on than with it off, and I was switching both by hand, in the right order, every time.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="sightline" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,10 +44,25 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Working</dd></div>
     <div><dt>Area</dt><dd>Tools</dd></div>
+    <div><dt>Context</dt><dd>Independent; built with REA after studying BetterDisplay</dd></div>
+    <div><dt>My contribution</dt><dd>Product decisions and direction; implementation with AI coding agents</dd></div>
     <div><dt>Private repos</dt><dd>sightline</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it does</h2>
+    
+    <ul><li>HDR toggle coupled to refresh rate, switched in the order the monitor needs.</li><li>Resolution and refresh rate, HiDPI modes included.</li><li>Brightness for every display: native on Apple panels, DDC on external monitors, gamma dimming when neither works.</li><li>DDC volume and input switching, rotation, mirroring and virtual displays for HiDPI on monitors macOS won&#39;t scale.</li><li>A menu bar app and a command-line tool for scripts and Shortcuts.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">What exists, and what&#39;s different</h2>
+    <p>It covers what most people buy BetterDisplay Pro for, free. Which Apple interfaces are involved is written up API by API. Private interfaces are resolved at run time, so one that is missing on some macOS version disables that feature instead of crashing the app.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -64,6 +79,10 @@
         <ul class="pf-build-needs"><li>macOS 14+</li><li>Display control layer</li><li>App and command-line tool</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=Sightline">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Tools</h2>
@@ -106,7 +125,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

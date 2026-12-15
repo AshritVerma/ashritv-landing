@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#robotics #agents #hci</p>
       <h1>Kairos</h1>
       <p class="pf-item-oneline">Put Gadfly&#39;s discussion brain into any robot: a toolkit for embodying a Socratic participant on your own hardware, piloted on Jibo.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> Gadfly only ran on my setup. I wanted anyone with a laptop, a $35 microcontroller or a social robot to be able to put an AI that raises its hand into their own discussion, and to study it.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="kairos" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,26 +44,81 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Pilot on Jibo</dd></div>
     <div><dt>Area</dt><dd>Research</dd></div>
+    <div><dt>Context</dt><dd>MIT Media Lab; the open kit that goes with the HRI 2027 report</dd></div>
+    <div><dt>My contribution</dt><dd>Designed and built the kit: brain, bridge, bodies, rehearsal and evaluation tools</dd></div>
     <div><dt>Private repos</dt><dd>kairos</dd></div>
   </dl>
   
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it is</h2>
+    <p>Kairos is Gadfly&#39;s discussion brain, rebuilt so it can go into any body. It joins a live, in-person discussion as a participant, not an assistant. It listens to the whole room, and when it has a question worth asking it raises its hand and waits. It drafts while it waits, so when someone calls on it, it speaks about a second later: one short question aimed at what the group just said. It never takes the floor on its own. When someone shares something personal, it can simply nod.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">How it works</h2>
+    
+    <ul><li>The brain is the same in every body. A body is a small Python class.</li><li>Bodies in the kit: a laptop, a phone&#39;s browser, an ESP32 with a light ring and two servos, and social robots (Jibo, Furhat, Misty, NAO and Pepper, Reachy Mini, or anything on ROS 2). Jibo is the one that has run a pilot.</li><li>Rules that code can observe are enforced in code: one thought at a time, a hand that lowers after 70 seconds, a minimum gap between contributions, not raising a hand while one person holds the floor, and a policy for personal stories.</li><li>A rehearsal mode speaks a scripted discussion aloud with the computer&#39;s own voices and plays it into the brain at speaking pace, as a microphone in the room would. It is the quickest end-to-end check before a real session.</li><li>Runs with Claude by default, or with any OpenAI-compatible local server. Speech recognition, language models and the voice can all run on your own computer.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">What exists, and what&#39;s different</h2>
+    <p>Robots that moderate or balance group conversations have mostly used scripted or narrowly defined behaviors. Recent LLM-driven robots hold open-ended multi-party conversations and decide for themselves when to take a turn. Kairos joins the two: an open-ended participant that asks for the floor and lets a person decide when it speaks. It is also built to be studied.</p>
+    
+    <p class="pf-about-links"><span class="pf-about-links-k">Sources</span><a href="https://doi.org/10.3389/frobt.2026.1766383" rel="noopener noreferrer">Abbo et al. 2026, multi-party conversation with a social robot &nearr;</a><a href="https://doi.org/10.1145/3610978.3641112" rel="noopener noreferrer">Addlesee et al. 2024, multi-party social robot using LLMs &nearr;</a><a href="https://doi.org/10.1016/j.csl.2020.101178" rel="noopener noreferrer">Skantze 2021, turn-taking review &nearr;</a></p>
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">Numbers, metrics, measurements of success</h2>
+    
+    <ul><li>A 90-second gap between contributions that lived only in the prompt was broken in about half of the scripted runs. In code, it holds.</li><li>In a rehearsal where a student told the room about a parent&#39;s illness, with the disclosure policy on, Kairos nodded as the story went on and never raised its hand.</li><li>Every setting can change per session, so conditions run side by side on one brain. Sessions can be recorded, turned into after-class reports and replayed with other settings.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-4">
+    <h2 id="pf-about-4">Ethics and consent</h2>
+    
+    <ul><li>No audio is ever stored. Recordings keep text and decisions, use pseudonyms, can redact names you list, or can keep no text at all.</li><li>When a session is recorded, Kairos says so to the room.</li><li>The brain answers only to its own computer unless you open it to the network.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-5">
+    <h2 id="pf-about-5">Reproducibility</h2>
+    <p>The kit starts in five minutes with no robot and no API keys, which is enough to see the plumbing. With keys and your own readings it runs a real session from a laptop. The scripted scenes used in the paper ship with it. The repository is private while the paper is under review.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-6">
+    <h2 id="pf-about-6">Publication status</h2>
+    <p>Kairos is the system in the HRI 2027 late-breaking report “Prompt, Harness, Body” (submitted December 2026, under review).</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-7">
+    <h2 id="pf-about-7">How it connects to my vision</h2>
+    <p>The protocol is more general than a seminar: listen, judge whether something is worth saying, ask for the floor, speak or let the point lapse, and watch what people do. I want it tried in journal clubs, community conversations and classrooms, each with its own way to ask for the floor and its own measure of success taken from people, not from the agent.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
+        <ul class="pf-build-stack"><li>Python</li><li>TypeScript</li><li>Node.js</li><li>Claude (or any OpenAI-compatible server)</li><li>AssemblyAI or Whisper</li><li>ESP32</li><li>ROS 2</li></ul>
       </div>
       <div class="pf-build-col">
         <h3>Cost</h3>
-        <p class="pf-build-tbd">To be added.</p>
+        <p>Runs with no API keys for a dry run. With hosted models it is pay-as-you-go. The microcontroller body costs about $35.</p>
       </div>
       <div class="pf-build-col">
         <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
+        <ul class="pf-build-needs"><li>A body: a laptop, a phone, a microcontroller or a robot</li><li>Your readings as PDFs or text</li><li>A facilitator who calls on it</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>If you have a robot, or a room, and want an AI participant that waits to be called on, I can help you set the kit up. <a href="mailto:ashrit@mit.edu?subject=Kairos">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Research</h2>
@@ -106,7 +161,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>

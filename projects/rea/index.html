@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxou26j6">
-  <link rel="stylesheet" href="/projects.css?v=mxou26j6">
+  <link rel="stylesheet" href="/styles.css?v=mxouxwf8">
+  <link rel="stylesheet" href="/projects.css?v=mxouxwf8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -36,7 +36,7 @@
       <p class="pt-tags pf-item-tags">#reverse-engineering #agents #open-source</p>
       <h1>Reverse Engineer Anything</h1>
       <p class="pf-item-oneline">Agents that reverse-engineer any app, from how it behaves down to its native binaries. I used it to rebuild SoundSource, BetterDisplay and iMazing as Earshot, Sightline and Lanyard, and contribute fixes back to it.</p>
-      
+      <p class="pf-item-why"><span class="pf-item-why-k">Why I made it</span> I wanted free versions of a few Mac utilities I depend on, and to understand how they work well enough to build them.</p>
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="rea" aria-hidden="true"></canvas></span></div>
   </header>
@@ -44,6 +44,7 @@
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>In progress</dd></div>
     <div><dt>Area</dt><dd>Tools</dd></div>
+    <div><dt>Context</dt><dd>Open-source project by its own author (morluto). I use it and work on fixes for it</dd></div>
     <div><dt>My role</dt><dd>Contributor to the open-source REA; built Earshot, Sightline and Lanyard with it</dd></div>
     <div><dt>Private repos</dt><dd>rea-notes, rea-software, rea-hardware</dd></div>
   </dl>
@@ -51,7 +52,32 @@
     
     <p class="pf-links"><a href="https://rea.tools" rel="noopener noreferrer">rea.tools &nearr;</a><a href="https://github.com/AshritVerma/rea" rel="noopener noreferrer">rea &nearr;</a></p>
   </div>
-  
+  <div class="pf-about">
+  <section class="pf-about-sec" aria-labelledby="pf-about-0">
+    <h2 id="pf-about-0">What it is</h2>
+    <p>REA gives AI agents the tools to reverse-engineer an application, from how it behaves on screen down to its native binaries. An agent can inspect an app bundle, decompile functions, trace which system APIs a feature calls, and watch the app run.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">What I did with it</h2>
+    
+    <ul><li>Earshot, a free per-app audio mixer, after studying SoundSource.</li><li>Sightline, a free display controller, after studying BetterDisplay.</li><li>Lanyard, an iPhone app and home-screen manager, after studying iMazing.</li><li>Each has its own page with what it adds over the original.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">Originality</h2>
+    <p>The point of the reverse engineering is to learn which system interfaces a feature depends on, then write a new program against those interfaces. Sightline&#39;s findings are documented API by API, and Lanyard is written from scratch on the same device services Finder and Xcode use.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-3">
+    <h2 id="pf-about-3">How it connects to my vision</h2>
+    <p>The same outside-in method is one I want to try on hardware.</p>
+    
+    
+  </section>
+</div>
   <section class="pf-build" aria-labelledby="pf-build-h">
     <h2 id="pf-build-h">Stack, cost and what it needs</h2>
     <div class="pf-build-cols">
@@ -68,6 +94,10 @@
         <ul class="pf-build-needs"><li>Reverse-engineering backends (Ghidra, Frida and others)</li><li>MCP client to drive it</li><li>Test targets</li></ul>
       </div>
     </div>
+  </section>
+  <section class="pf-collab" aria-labelledby="pf-collab-h">
+    <h2 id="pf-collab-h">Want to work on this with me?</h2>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=Reverse%20Engineer%20Anything">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Tools</h2>
@@ -110,7 +140,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxou26j6" defer></script>
-  <script src="/projects.js?v=mxou26j6" defer></script>
+  <script src="/theme.js?v=mxouxwf8" defer></script>
+  <script src="/projects.js?v=mxouxwf8" defer></script>
 </body>
 </html>
