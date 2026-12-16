@@ -983,6 +983,8 @@ body.page-projects a { color: inherit; }
   .pf-grid { grid-template-columns: 1fr; }
   .pt.pt-large { grid-column: span 1; }
 }
+/* Group pages hold a few large tiles. Three columns would leave one empty, so stay two-up. */
+@media (min-width: 48.0625rem) and (max-width: 70rem) { .pf-grid.pg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ── Tile ── */
 .pt {
@@ -6154,7 +6156,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
     <div><dt>Years</dt><dd>2026</dd></div>
     <div><dt>Status</dt><dd>Deployed</dd></div>
     <div><dt>Area</dt><dd>Research</dd></div>
-    <div><dt>Context</dt><dd>Started in a graduate seminar at the MIT Media Lab led by Deb Roy; continued in the Center for Constructive Communication</dd></div>
+    <div><dt>Context</dt><dd>Started in a graduate seminar at the MIT Media Lab led by Deb Roy, built with Om Gokhale and Max Holschneider; continued in the Center for Constructive Communication</dd></div>
     <div><dt>My contribution</dt><dd>Proposed the idea; designed the session model, the retrieval layer and the prompts; built v3 and v4 on my own</dd></div>
     <div><dt>Private repos</dt><dd>GadFly, gadfly-ii, gadfly-v3, gadfly-v4, gadfly-paper</dd></div>
   </dl>
@@ -6177,80 +6179,86 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
     
   </section>
   <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-2">
-    <h2 id="projects/gadfly--pf-about-2">What exists, and what&#39;s different</h2>
+    <h2 id="projects/gadfly--pf-about-2">Who built what</h2>
+    <p>Three of us built the first two versions. Versions 3 and 4 are mine.</p>
+    <ul><li>I conceived Gadfly, designed its session model, and built the current system with its retrieval layer, course corpus and robot bridge.</li><li>Om Gokhale built its interface and particle avatar and shaped its early Socratic persona prompt.</li><li>Max Holschneider built the original server and the first voice pipeline.</li><li>Deb Roy taught the seminar and advised the project.</li></ul>
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-3">
+    <h2 id="projects/gadfly--pf-about-3">What exists, and what&#39;s different</h2>
     <p>Language models can write consensus statements that divided groups endorse, play devil&#39;s advocate and moderate structured deliberation. Almost all of that work is text or one-on-one. Recent agents decide for themselves when to speak in a multi-party conversation.</p>
     <ul><li>Gadfly is a voice in the room with the people, not a chat window.</li><li>It asks for the floor and a person grants it. A thought nobody calls for lapses.</li><li>Its default is silence. A contribution has to pass a confidence gate before the hand goes up.</li><li>Where it still falls short of a good human participant: it cannot acknowledge someone without taking a turn. That gap is why it moved onto a robot.</li></ul>
     <p class="pf-about-links"><span class="pf-about-links-k">Sources</span><a target="_blank" href="https://arxiv.org/abs/2503.13812" rel="noopener noreferrer">Fulay, Dimitrakopoulou &amp; Roy 2025, The Empty Chair &nearr;</a><a target="_blank" href="https://doi.org/10.1145/3640543.3645199" rel="noopener noreferrer">Chiang et al. 2024, LLM devil&#39;s advocate &nearr;</a><a target="_blank" href="https://doi.org/10.1145/3706598.3713760" rel="noopener noreferrer">Liu et al. 2025, proactive agents with inner thoughts &nearr;</a></p>
   </section>
-  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-3">
-    <h2 id="projects/gadfly--pf-about-3">How it works</h2>
+  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-4">
+    <h2 id="projects/gadfly--pf-about-4">How it works</h2>
     <p>One service runs four loops: listening (streaming speech recognition), sense-making, drafting and speaking.</p>
     <ul><li>On every finished utterance a fast model reads the last 90 seconds of conversation, Gadfly&#39;s own recent contributions, and passages retrieved from the readings and past sessions. It returns one action: pass, raise a hand, or update the thought it is holding.</li><li>The prompt&#39;s rules start with when not to speak: the instructor is lecturing, someone is mid-thought, the talk is logistics, or Gadfly spoke recently.</li><li>Code around the model turns any decision below a confidence threshold into a pass.</li><li>A raised hand starts a stronger model drafting in the background: at most 30 words, almost always a question, in one of four angles (challenge an assumption, surface an overlooked possibility, test whether an argument holds, connect to a reading or an earlier remark).</li><li>A self-critic checks each line before it is spoken and sends a weak one back once. Quotes are verified against the transcript. An auditor raises the speaking threshold when recent lines drift toward jargon, length or statements.</li><li>It never interrupts. A person calls on it by button or by name, and after 70 seconds with no call it lowers its hand.</li></ul>
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-4">
-    <h2 id="projects/gadfly--pf-about-4">Prototyping and iteration</h2>
+  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-5">
+    <h2 id="projects/gadfly--pf-about-5">Prototyping and iteration</h2>
     <p>Gadfly was live two weeks after the idea and was revised after each of eight sessions. Each round started from a failure seen in class.</p>
     <ul><li>Keeping up with the room. The first version was one prompt, one model call and a synthesized voice, and replies took about 20 seconds. By then the room had moved on. Streaming every stage brought replies under 2 seconds.</li><li>When to speak. With three of us rehearsing it raised its hand at a sensible rate. With nine people it raised it far too often and said too much. I rewrote the prompt to make silence the default and each contribution a short question.</li><li>What to draw on. It was best when the talk stayed on a reading. I added retrieval, the four angles, the rules for when not to speak, the confidence gate, the word cap, the self-critic and the drift auditor.</li><li>Being seen to listen. On a dark laptop each contribution felt like someone looking up only to interject. I added a chime and moved it into a Pepper&#39;s Ghost hologram at eye level.</li><li>A body. It now runs on Jibo, a social robot, where a light ring and a nod can show its state without taking a turn.</li></ul>
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-5">
-    <h2 id="projects/gadfly--pf-about-5">Numbers, metrics, measurements of success</h2>
+  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-6">
+    <h2 id="projects/gadfly--pf-about-6">Numbers, metrics, measurements of success</h2>
     
     <ul><li>Reply time: about 20 seconds in the first session, under 2 seconds after streaming. In later scripted tests a reply was ready a median of 1.0 second after it was called on, because drafting starts when the hand goes up.</li><li>API cost for the whole semester: under $40.</li><li>What a good contribution does, as I defined it for the class: it engages the current thread, gets a response within two minutes, doesn&#39;t derail a productive thread and lands at a natural pause.</li><li>I have not yet measured uptake or the balance of speaking turns with real participants. That is the next study, and it is the measure I trust: what people do after Gadfly speaks, not how its lines read.</li></ul>
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-6">
-    <h2 id="projects/gadfly--pf-about-6">Evidence</h2>
+  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-7">
+    <h2 id="projects/gadfly--pf-about-7">Evidence</h2>
     
     <ul><li>Ran in a Media Lab graduate seminar of about nine people for a full semester.</li><li>Featured by the MIT Media Lab on its project page, in a reel and in a LinkedIn post with a video demo.</li><li>The public repository ships the system, with a demo mode that runs canned scenarios through the live pipeline without a microphone.</li><li>A fall 2026 build (v4) is set up for a second discussion group, with that group&#39;s readings as its only corpus.</li></ul>
     <p class="pf-about-links"><span class="pf-about-links-k">Sources</span><a target="_blank" href="https://www.linkedin.com/posts/gadfly-a-critical-instigator-from-the-mit-ugcPost-7478175811183906816-T1IJ/" rel="noopener noreferrer">MIT Media Lab on LinkedIn &nearr;</a></p>
   </section>
-  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-7">
-    <h2 id="projects/gadfly--pf-about-7">Ethics and consent</h2>
+  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-8">
+    <h2 id="projects/gadfly--pf-about-8">Ethics and consent</h2>
     
     <ul><li>Everyone present consented to Gadfly being in the room and knew which outside services transcribed and processed the discussion.</li><li>Session recordings keep the transcript and Gadfly&#39;s decisions, never audio.</li><li>The public repository leaves out the course readings and the class transcripts, and the embedding stores derived from them.</li><li>The hand is the safeguard: people form their own view before they hear the AI&#39;s, and a person decides whether it speaks at all.</li></ul>
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-8">
-    <h2 id="projects/gadfly--pf-about-8">What didn&#39;t work, and what&#39;s next</h2>
+  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-9">
+    <h2 id="projects/gadfly--pf-about-9">What didn&#39;t work, and what&#39;s next</h2>
     <p>By its own rule Gadfly behaved correctly, and the rule was the problem. It was built to speak only when it had something grounded in the readings. When classmates told stories from their own lives it went quiet, and when called on its questions felt wrong. A personal story gave it nothing to probe, and it had no other way to take part. Rewording the prompt can produce a kinder reply, but every spoken reply still takes the floor.</p>
     <p>Next: test in live groups whether a visibly listening body (a turn toward the speaker, a nod) lets it stay part of the conversation without speaking, and measure what people do with its questions.</p>
     
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-9">
-    <h2 id="projects/gadfly--pf-about-9">What I learned</h2>
+  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-10">
+    <h2 id="projects/gadfly--pf-about-10">What I learned</h2>
     
     <ul><li>Prompts shape what an agent says. Rules about when it acts hold only if code enforces them.</li><li>How to build evaluator loops, so the system critiques and rewrites itself between sessions and a change can be rehearsed before it meets a room.</li><li>Testing with three builders tells you little about nine people in a real discussion. Tempo, silence and group size change everything.</li><li>Its best moments were simple, pointed questions nobody had thought to ask, because people in a discussion are often busy planning what they&#39;ll say next.</li></ul>
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-10">
-    <h2 id="projects/gadfly--pf-about-10">How it connects to my vision</h2>
+  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-11">
+    <h2 id="projects/gadfly--pf-about-11">How it connects to my vision</h2>
     <p>I want to judge AI by its effect on the people around it. Gadfly gave me the first of my two research questions: how can an AI stay part of a conversation when it has nothing to add? Its memory of past sessions came from the memory I built for Döst, and its failures with personal stories are why I now work on embodiment.</p>
     
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-11">
-    <h2 id="projects/gadfly--pf-about-11">Acknowledgements</h2>
-    <p>Deb Roy, whose seminar this grew in and whose critiques became the questions I&#39;m still working on. Sarah Gillet Schlegel, without whom the robot version would not exist. Everyone in the seminar, who let an AI sit at their table and told me when it got things wrong. The MIT Media Lab communications team for the reel and the project page.</p>
-    
-    
-  </section>
   <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-12">
-    <h2 id="projects/gadfly--pf-about-12">Publication status</h2>
-    <p>A late-breaking report, “Prompt, Harness, Body: Design Principles for a Socratic Robot Participant in Group Discussions,” written with Sarah Gillet Schlegel, was submitted to HRI 2027 in December 2026 and is under review. A longer paper on the seminar deployment is in preparation.</p>
+    <h2 id="projects/gadfly--pf-about-12">Acknowledgements</h2>
+    <p>Om Gokhale and Max Holschneider, who built the first versions with me. Deb Roy, whose seminar this grew in and whose critiques became the questions I&#39;m still working on. Sarah Gillet Schlegel, without whom the robot version would not exist. Everyone in the seminar, who let an AI sit at their table and told me when it got things wrong. The MIT Media Lab communications team for the reel and the project page.</p>
     
     
   </section>
   <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-13">
-    <h2 id="projects/gadfly--pf-about-13">Reproducibility</h2>
-    <p>The v3 code is public (gadfly-v3-public). To run it on your own material, drop your readings and transcripts into the two source folders and build the retrieval stores with the included scripts. It needs Anthropic, OpenAI, AssemblyAI and ElevenLabs keys.</p>
+    <h2 id="projects/gadfly--pf-about-13">Publication status</h2>
+    <p>A late-breaking report, “Prompt, Harness, Body: Design Principles for a Socratic Robot Participant in Group Discussions,” written with Sarah Gillet Schlegel, was submitted to HRI 2027 in December 2026 and is under review. A longer paper on the seminar deployment is in preparation.</p>
     
     
   </section>
   <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-14">
-    <h2 id="projects/gadfly--pf-about-14">Effort</h2>
+    <h2 id="projects/gadfly--pf-about-14">Reproducibility</h2>
+    <p>The v3 code is public (gadfly-v3-public). To run it on your own material, drop your readings and transcripts into the two source folders and build the retrieval stores with the included scripts. It needs Anthropic, OpenAI, AssemblyAI and ElevenLabs keys.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="projects/gadfly--pf-about-15">
+    <h2 id="projects/gadfly--pf-about-15">Effort</h2>
     <p>February 2026 to now: four versions of the software, a hologram display, a robot port and a kit for other robots. During the semester I rebuilt some part of it every week between classes.</p>
     
     
@@ -7017,7 +7025,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
     <div><dt>Status</dt><dd>Built</dd></div>
     <div><dt>Area</dt><dd>Research</dd></div>
     <div><dt>Context</dt><dd>Built for the last sessions of a Media Lab seminar, as Gadfly&#39;s display</dd></div>
-    <div><dt>My contribution</dt><dd>Designed and built the display, and the particle avatar shown in it</dd></div>
+    <div><dt>My contribution</dt><dd>Designed and built the holographic display</dd></div>
   </dl>
   
   <div class="pf-about">
@@ -7029,7 +7037,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
   <section class="pf-about-sec" aria-labelledby="projects/hologram--pf-about-1">
     <h2 id="projects/hologram--pf-about-1">How it works</h2>
-    <p>Pepper&#39;s Ghost reflects a bright source image off an angled transparent sheet so that it appears to float behind it. The engineering is in the geometry and the light budget: the angle, the brightness of the source, and how much room light reaches the sheet decide whether the image looks solid or like a faint reflection. A laptop screen is the source. Gadfly appears as a cloud of floating particles in the shape of a fly, placed from pixel coordinates I extracted from its logo.</p>
+    <p>Pepper&#39;s Ghost reflects a bright source image off an angled transparent sheet so that it appears to float behind it. The engineering is in the geometry and the light budget: the angle, the brightness of the source, and how much room light reaches the sheet decide whether the image looks solid or like a faint reflection. A laptop screen is the source. Gadfly appears in it as a cloud of floating particles in the shape of a fly, the particle avatar Om Gokhale built.</p>
     
     
   </section>

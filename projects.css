@@ -93,6 +93,8 @@ body.page-projects a { color: inherit; }
   .pf-grid { grid-template-columns: 1fr; }
   .pt.pt-large { grid-column: span 1; }
 }
+/* Group pages hold a few large tiles. Three columns would leave one empty, so stay two-up. */
+@media (min-width: 48.0625rem) and (max-width: 70rem) { .pf-grid.pg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ── Tile ── */
 .pt {
