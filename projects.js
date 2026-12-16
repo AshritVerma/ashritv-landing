@@ -99,6 +99,16 @@
   var cat = 'All', tag = null;
   Array.prototype.forEach.call(document.querySelectorAll('[data-pf-controls]'), function (el) { el.hidden = false; });
 
+  // On a phone the tags sit behind a button, so the first screen shows projects.
+  var chipsToggle = document.querySelector('[data-pf-chips-toggle]');
+  var chips = document.querySelector('.pf-chips');
+  var chipsOn = document.querySelector('[data-pf-chips-on]');
+  if (chipsToggle && chips) {
+    chipsToggle.addEventListener('click', function () {
+      chipsToggle.setAttribute('aria-expanded', String(chips.classList.toggle('is-open')));
+    });
+  }
+
   function matches(t) {
     return (cat === 'All' || t.getAttribute('data-cat') === cat) &&
       (!tag || (' ' + t.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') !== -1);
@@ -124,6 +134,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-filter-tag]'), function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-filter-tag') === tag));
     });
+    if (chipsOn) chipsOn.textContent = tag ? '#' + tag : '';
     drawAll();
 
     if (reduce || !tiles[0] || !tiles[0].animate) return;

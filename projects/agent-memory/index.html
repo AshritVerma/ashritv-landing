@@ -15,15 +15,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxq31lrg">
-  <link rel="stylesheet" href="/projects.css?v=mxq31lrg">
+  <link rel="stylesheet" href="/styles.css?v=mxq4nbr1">
+  <link rel="stylesheet" href="/projects.css?v=mxq4nbr1">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
   <a class="site-mark" href="/">Ashrit<span class="site-mark-dot">&nbsp;</span>Verma</a>
-  <nav aria-label="Primary"><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a></nav>
   <button type="button" class="theme-toggle" data-theme-toggle title="Toggle color theme" hidden>
     <span data-theme-label>Theme</span>
   </button>
@@ -71,12 +71,6 @@
     <ul><li>The systems&#39; self-improvement added almost nothing. The gains came from fixing my own harness: putting the newest session in front of each system and passing it only the user&#39;s lines moved the retrieval control from 0.36 to 0.62, and every learner gained 0.20 to 0.25 with it.</li><li>Only two learners beat the control beyond noise, both by evolving the answer prompt: OPRO (0.667) and GEPA (about 0.65).</li><li>With a stronger reader, learned answer prompts plus a retriever that finds the old value reached about 0.76 on 2,546 test questions, the best entry so far.</li><li>Systems that reduce a person to extracted facts dropped the conditions on them: “vegetarian except at Grandma&#39;s” became “vegetarian.”</li><li>Judges disagree. A small judge marked down long answers that recount a timeline far more than larger judges did, so every headline number is reported by more than one judge.</li></ul>
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-3">
-    <h2 id="pf-about-3">Prototyping and iteration</h2>
-    <p>The project changed shape three times in two months. It began as a learned router that picks among memory mechanisms as a person&#39;s state changes, became a study of when personal evidence should matter at all, and in mid-October I stopped those runs and turned to a plain question: do the published self-improving systems work on one shared test? The screen ran in two rounds (October 19 to 25 and October 30), with every fault of mine fixed and rerun before a system&#39;s number was kept.</p>
-    
-    
-  </section>
   <section class="pf-about-sec" aria-labelledby="pf-about-4">
     <h2 id="pf-about-4">What didn&#39;t work, and what&#39;s next</h2>
     <p>A screen tells you who fails, not why. I&#39;m designing MemTemporal, a benchmark that tests whether an agent&#39;s memory adapts as a person&#39;s life changes and tells the model what went wrong, so a learner has something to learn from. I also want to try hybrids of the systems that did help.</p>
@@ -101,27 +95,44 @@
     
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-8">
-    <h2 id="pf-about-8">Publication status</h2>
+</div>
+  <section class="pf-more" aria-labelledby="pf-more-h">
+    <h2 id="pf-more-h">More detail</h2>
+    <details class="pf-fold">
+      <summary><h3>Prototyping and iteration</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
+    <p>The project changed shape three times in two months. It began as a learned router that picks among memory mechanisms as a person&#39;s state changes, became a study of when personal evidence should matter at all, and in mid-October I stopped those runs and turned to a plain question: do the published self-improving systems work on one shared test? The screen ran in two rounds (October 19 to 25 and October 30), with every fault of mine fixed and rerun before a system&#39;s number was kept.</p>
+    
+    
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Publication status</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
     <p>Not yet published. The full results, every entry and every fix are written up in the repository.</p>
     
     
-  </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-9">
-    <h2 id="pf-about-9">Reproducibility</h2>
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Reproducibility</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
     <p>Each system has its own environment recipe and notebook, runs on a CPU with a mock model to check the plumbing, and on one 40 GB GPU for real runs. A script re-checks every copy of upstream code against its source. The repository is private for now.</p>
     
     
-  </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-10">
-    <h2 id="pf-about-10">Effort</h2>
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Effort</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
     <p>October to December 2026. The test bed alone is 246 commits in its first month.</p>
     
     
-  </section>
-</div>
-  <section class="pf-build" aria-labelledby="pf-build-h">
-    <h2 id="pf-build-h">Stack, cost and what it needs</h2>
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Stack, cost and what it needs</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
     <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
@@ -136,7 +147,10 @@
         <ul class="pf-build-needs"><li>Benchmark of long-running agent tasks</li><li>Harness that runs each memory architecture</li><li>Model access for runs</li><li>Analysis notebooks</li></ul>
       </div>
     </div>
+      </div>
+    </details>
   </section>
+  
   <section class="pf-collab" aria-labelledby="pf-collab-h">
     <h2 id="pf-collab-h">Want to work on this with me?</h2>
     <p>If you work on agent memory or continual learning and want your system screened the same way, or want to help design MemTemporal, write to me. <a href="mailto:ashrit@mit.edu?subject=Memory%20for%20long-running%20agents">ashrit@mit.edu</a></p>
@@ -179,10 +193,10 @@
   <footer class="site-footer">
   <div class="footer-cols">
     <p>Ashrit Verma &middot; 2026 &middot; Cambridge,&nbsp;MA</p>
-    <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
+    <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxq31lrg" defer></script>
-  <script src="/projects.js?v=mxq31lrg" defer></script>
+  <script src="/theme.js?v=mxq4nbr1" defer></script>
+  <script src="/projects.js?v=mxq4nbr1" defer></script>
 </body>
 </html>

@@ -15,15 +15,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxq31lrg">
-  <link rel="stylesheet" href="/projects.css?v=mxq31lrg">
+  <link rel="stylesheet" href="/styles.css?v=mxq4nbr1">
+  <link rel="stylesheet" href="/projects.css?v=mxq4nbr1">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
   <a class="site-mark" href="/">Ashrit<span class="site-mark-dot">&nbsp;</span>Verma</a>
-  <nav aria-label="Primary"><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a></nav>
   <button type="button" class="theme-toggle" data-theme-toggle title="Toggle color theme" hidden>
     <span data-theme-label>Theme</span>
   </button>
@@ -79,12 +79,6 @@
     
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-4">
-    <h2 id="pf-about-4">Ethics and consent</h2>
-    <p>All users are simulated. The fork fetches metric and scenario text from ImpactBench&#39;s public results at run time and does not redistribute it. The benchmark, metrics, rubrics and scenarios belong to their authors: Chayapatr Archiwaranguprok, Krystal Kirkland, Rachel Poonsiriwong and Pat Pataranutaporn.</p>
-    
-    
-  </section>
   <section class="pf-about-sec" aria-labelledby="pf-about-5">
     <h2 id="pf-about-5">What I learned</h2>
     
@@ -97,27 +91,44 @@
     
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-7">
-    <h2 id="pf-about-7">Publication status</h2>
+</div>
+  <section class="pf-more" aria-labelledby="pf-more-h">
+    <h2 id="pf-more-h">More detail</h2>
+    <details class="pf-fold">
+      <summary><h3>Ethics and consent</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
+    <p>All users are simulated. The fork fetches metric and scenario text from ImpactBench&#39;s public results at run time and does not redistribute it. The benchmark, metrics, rubrics and scenarios belong to their authors: Chayapatr Archiwaranguprok, Krystal Kirkland, Rachel Poonsiriwong and Pat Pataranutaporn.</p>
+    
+    
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Publication status</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
     <p>In progress. The pilot is complete and frozen, and Study 1 is pre-registered and under way.</p>
     
     
-  </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-8">
-    <h2 id="pf-about-8">Reproducibility</h2>
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Reproducibility</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
     <p>Every row is cached and every model call is logged with the provider&#39;s model id and a timestamp. The pre-registration, the pilot&#39;s notes, both corrections and more than 400 tests are in the repository, which is private for now.</p>
     
     
-  </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-9">
-    <h2 id="pf-about-9">Effort</h2>
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Effort</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
     <p>Started November 21, 2026. Eight rounds of build, smoke test and review so far.</p>
     
     
-  </section>
-</div>
-  <section class="pf-build" aria-labelledby="pf-build-h">
-    <h2 id="pf-build-h">Stack, cost and what it needs</h2>
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Stack, cost and what it needs</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
     <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
@@ -132,7 +143,10 @@
         <ul class="pf-build-needs"><li>Model API keys</li><li>Multi-session scenarios</li><li>Analysis script for results</li></ul>
       </div>
     </div>
+      </div>
+    </details>
   </section>
+  
   <section class="pf-collab" aria-labelledby="pf-collab-h">
     <h2 id="pf-collab-h">Want to work on this with me?</h2>
     <p>If you work on long-term effects of AI on people, or on ImpactBench itself, I&#39;d value your read of the design before Study 1&#39;s results are in. <a href="mailto:ashrit@mit.edu?subject=ImpactBench%2C%20multi-session">ashrit@mit.edu</a></p>
@@ -175,10 +189,10 @@
   <footer class="site-footer">
   <div class="footer-cols">
     <p>Ashrit Verma &middot; 2026 &middot; Cambridge,&nbsp;MA</p>
-    <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
+    <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxq31lrg" defer></script>
-  <script src="/projects.js?v=mxq31lrg" defer></script>
+  <script src="/theme.js?v=mxq4nbr1" defer></script>
+  <script src="/projects.js?v=mxq4nbr1" defer></script>
 </body>
 </html>

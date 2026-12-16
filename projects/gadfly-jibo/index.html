@@ -15,15 +15,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxq31lrg">
-  <link rel="stylesheet" href="/projects.css?v=mxq31lrg">
+  <link rel="stylesheet" href="/styles.css?v=mxq4nbr1">
+  <link rel="stylesheet" href="/projects.css?v=mxq4nbr1">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
   <a class="site-mark" href="/">Ashrit<span class="site-mark-dot">&nbsp;</span>Verma</a>
-  <nav aria-label="Primary"><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a></nav>
   <button type="button" class="theme-toggle" data-theme-toggle title="Toggle color theme" hidden>
     <span data-theme-label>Theme</span>
   </button>
@@ -59,18 +59,6 @@
     
     <p class="pf-about-links"><span class="pf-about-links-k">Sources</span><a href="https://doi.org/10.1145/1514095.1514109" rel="noopener noreferrer">Mutlu et al. 2009, gaze and participant roles &nearr;</a><a href="https://doi.org/10.1109/HRI.2019.8673013" rel="noopener noreferrer">Tennent, Shen &amp; Jung 2019, Micbot &nearr;</a><a href="https://doi.org/10.1145/2441776.2441954" rel="noopener noreferrer">Jung et al. 2013, backchanneling robots &nearr;</a></p>
   </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-1">
-    <h2 id="pf-about-1">How it works</h2>
-    <p>Jibo listens to the room through its own microphone array. A bridge streams that audio into the same Gadfly session and maps each of Gadfly&#39;s states onto the robot. Jibo has no arms, so what the raised hand needs is not a limb but a signal that stays visible from anywhere at the table.</p>
-    <ul><li>Ring off: listening.</li><li>Amber ring and “I have a thought” on its face: the hand is up. A person calls on it by button or by name.</li><li>Blue ring: working on an answer.</li><li>Teal ring: speaking, in Jibo&#39;s own voice or in Gadfly&#39;s.</li><li>A stand-in Jibo runs on a laptop, so every change can be tested without the robot.</li></ul>
-    
-  </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-2">
-    <h2 id="pf-about-2">Prototyping and iteration</h2>
-    <p>Tabletop tests during development surfaced problems the laptop version never had.</p>
-    <ul><li>It never raised its hand. Most lines were direct questions to it, and the drift auditor read its answers, which lack a question mark, as drift and kept raising the threshold.</li><li>Speech recognition misheard its name.</li><li>The self-critic sent back four of five lines, two of them for citing readings it could not see.</li><li>I fixed the auditor, the critic and the name handling, and added a speaker check that times how fast Jibo&#39;s speaker starts, so the bridge knows when each line has ended and when it is safe to listen again.</li></ul>
-    
-  </section>
   <section class="pf-about-sec" aria-labelledby="pf-about-3">
     <h2 id="pf-about-3">Numbers, metrics, measurements of success</h2>
     <p>With Jibo I can record a session as text and decisions (never audio), including when the robot started and finished each line, and replay it later with other settings. In scripted scenes, a silent nod let three of nine personal-story runs pass with no spoken turn, and six of nine when the nod was required by rule. The nods so far were logged, not seen by a real group. Whether a nod leaves a speaker feeling heard is what I&#39;ll test next.</p>
@@ -101,21 +89,44 @@
     
     
   </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-8">
-    <h2 id="pf-about-8">Publication status</h2>
+</div>
+  <section class="pf-more" aria-labelledby="pf-more-h">
+    <h2 id="pf-more-h">More detail</h2>
+    <details class="pf-fold">
+      <summary><h3>How it works</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
+    <p>Jibo listens to the room through its own microphone array. A bridge streams that audio into the same Gadfly session and maps each of Gadfly&#39;s states onto the robot. Jibo has no arms, so what the raised hand needs is not a limb but a signal that stays visible from anywhere at the table.</p>
+    <ul><li>Ring off: listening.</li><li>Amber ring and “I have a thought” on its face: the hand is up. A person calls on it by button or by name.</li><li>Blue ring: working on an answer.</li><li>Teal ring: speaking, in Jibo&#39;s own voice or in Gadfly&#39;s.</li><li>A stand-in Jibo runs on a laptop, so every change can be tested without the robot.</li></ul>
+    
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Prototyping and iteration</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
+    <p>Tabletop tests during development surfaced problems the laptop version never had.</p>
+    <ul><li>It never raised its hand. Most lines were direct questions to it, and the drift auditor read its answers, which lack a question mark, as drift and kept raising the threshold.</li><li>Speech recognition misheard its name.</li><li>The self-critic sent back four of five lines, two of them for citing readings it could not see.</li><li>I fixed the auditor, the critic and the name handling, and added a speaker check that times how fast Jibo&#39;s speaker starts, so the bridge knows when each line has ended and when it is safe to listen again.</li></ul>
+    
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Publication status</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
     <p>Described in the HRI 2027 late-breaking report “Prompt, Harness, Body” (submitted December 2026, under review).</p>
     
     
-  </section>
-  <section class="pf-about-sec" aria-labelledby="pf-about-9">
-    <h2 id="pf-about-9">Effort</h2>
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Effort</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
     <p>Started October 30, 2026, alongside the fall build of Gadfly.</p>
     
     
-  </section>
-</div>
-  <section class="pf-build" aria-labelledby="pf-build-h">
-    <h2 id="pf-build-h">Stack, cost and what it needs</h2>
+      </div>
+    </details>
+    <details class="pf-fold">
+      <summary><h3>Stack, cost and what it needs</h3></summary>
+      <div class="pf-about-sec pf-fold-body">
     <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
@@ -130,7 +141,10 @@
         <ul class="pf-build-needs"><li>A Jibo robot</li><li>Gadfly running as the brain</li><li>Bridge from Gadfly&#39;s states to Jibo&#39;s light ring, gaze and movement</li></ul>
       </div>
     </div>
+      </div>
+    </details>
   </section>
+  
   <section class="pf-collab" aria-labelledby="pf-collab-h">
     <h2 id="pf-collab-h">Want to work on this with me?</h2>
     <p>If you study robots in groups, or have a group that would host a robot participant for a few sessions, I&#39;d like to talk. <a href="mailto:ashrit@mit.edu?subject=Gadfly%20et%20Jibo">ashrit@mit.edu</a></p>
@@ -173,10 +187,10 @@
   <footer class="site-footer">
   <div class="footer-cols">
     <p>Ashrit Verma &middot; 2026 &middot; Cambridge,&nbsp;MA</p>
-    <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="/blog">blog</a> <a href="https://github.com/AshritVerma">github</a></p>
+    <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxq31lrg" defer></script>
-  <script src="/projects.js?v=mxq31lrg" defer></script>
+  <script src="/theme.js?v=mxq4nbr1" defer></script>
+  <script src="/projects.js?v=mxq4nbr1" defer></script>
 </body>
 </html>

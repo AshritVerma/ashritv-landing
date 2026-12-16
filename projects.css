@@ -63,6 +63,31 @@ body.page-projects a { color: inherit; }
   font: 0.8rem/1 var(--mh-text); padding: 0.4rem 0.6rem; cursor: pointer;
 }
 .pf-chip:hover { color: var(--fg); }
+/* The button that opens the tags on a phone; hidden on wider screens, where the tags always show. */
+.pf-chips-toggle {
+  display: none; align-items: center; gap: 0.55rem; margin: 0 0 1.25rem; padding: 0.6rem 0.85rem;
+  background: none; border: 1px solid var(--rule); color: var(--fg); font: 0.9rem/1 var(--mh-text); cursor: pointer;
+}
+.pf-chips-toggle::after { content: "+"; color: var(--faint); }
+.pf-chips-toggle[aria-expanded="true"]::after { content: "\2212"; }
+.pf-chips-toggle[hidden] { display: none; }
+.pf-chips-n { color: var(--faint); font-variant-numeric: tabular-nums; }
+.pf-chips-on { color: var(--pf-accent); }
+.pf-chips-on:empty { display: none; }
+.pf-chips-toggle:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 2px; }
+@media (max-width: 48rem) {
+  /* One row of categories to swipe, and the tags behind their button. */
+  .pf-tabs {
+    --pf-pad: clamp(1.25rem, 4vw, 2.5rem);
+    flex-wrap: nowrap; gap: 0 1.4rem; overflow-x: auto; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--pf-pad)); padding-inline: var(--pf-pad);
+  }
+  .pf-tabs::-webkit-scrollbar { display: none; }
+  .pf-tab { flex: none; padding-bottom: 0.45rem; }
+  .pf-chips-toggle:not([hidden]) { display: inline-flex; }
+  .pf-chips { display: none; border-top: 0; padding-top: 0; }
+  .pf-chips.is-open { display: flex; }
+}
 .pf-chip[aria-pressed="true"] { color: var(--fg); border-color: var(--fg); }
 .pf-tab:focus-visible, .pf-chip:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 2px; }
 .pf-empty { color: var(--muted); padding: 2rem 0; }
@@ -92,6 +117,8 @@ body.page-projects a { color: inherit; }
 @media (max-width: 30rem) {
   .pf-grid { grid-template-columns: 1fr; }
   .pt.pt-large { grid-column: span 1; }
+  /* In the one-column list of every project, a large tile is one row tall, so its title is on the first screen. */
+  .pf-grid[data-pf-grid] .pt.pt-large { grid-row: span 1; }
 }
 /* Group pages hold a few large tiles. Three columns would leave one empty, so stay two-up. */
 @media (min-width: 48.0625rem) and (max-width: 70rem) { .pf-grid.pg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -252,6 +279,24 @@ body.page-projects a { color: inherit; }
 .pf-build-needs { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; line-height: 1.55; }
 .pf-build-needs li::marker { color: var(--pf-accent); }
 .pf-build-tbd { color: var(--faint); }
+
+/* "More detail" on a long project page: how it was built, each part closed until opened. */
+.pf-more { margin: 2.25rem 0 0; padding-top: 2rem; border-top: 1px solid var(--rule); }
+.pf-more > h2 { font-family: var(--mh-display); font-weight: 700; font-size: 1.5rem; margin: 0 0 1rem; }
+.pf-fold { border-bottom: 1px solid var(--rule); max-width: 52rem; }
+.pf-more > h2 + .pf-fold { border-top: 1px solid var(--rule); }
+.pf-fold > summary {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  padding: 0.85rem 0; cursor: pointer; list-style: none;
+}
+.pf-fold > summary::-webkit-details-marker { display: none; }
+.pf-fold > summary h3 { margin: 0; font: 500 1.02rem/1.4 var(--mh-text); }
+.pf-fold > summary::after { content: "+"; flex: none; color: var(--faint); font-size: 1.15rem; line-height: 1; }
+.pf-fold[open] > summary::after { content: "\2212"; }
+.pf-fold > summary:hover h3, .pf-fold[open] > summary h3 { color: var(--pf-accent); }
+.pf-fold > summary:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 2px; }
+.pf-about-sec.pf-fold-body { margin: 0; padding: 0.15rem 0 1.25rem; border-top: 0; }
+.pf-fold-body .pf-build-cols { margin-top: 0.25rem; }
 
 /* Long-form sections on a project page (content/projects.json "about"). */
 .pf-about { margin: 1rem 0 0; }
