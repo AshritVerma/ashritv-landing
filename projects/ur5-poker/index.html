@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UR5 poker robot — Ashrit Verma</title>
-  <meta name="description" content="A robot arm that reads cards with computer vision and plays Texas Hold&#39;em.">
+  <title>UR5e Blackjack — Ashrit Verma</title>
+  <meta name="description" content="A simulated UR5e arm at a Blackjack table. It signals hit or stand with its gripper and moves chips to bet.">
   <link rel="canonical" href="https://ashritv.com/projects/ur5-poker">
   <meta name="color-scheme" content="dark light">
-  <meta property="og:title" content="UR5 poker robot — Ashrit Verma">
-  <meta property="og:description" content="A robot arm that reads cards with computer vision and plays Texas Hold&#39;em.">
+  <meta property="og:title" content="UR5e Blackjack — Ashrit Verma">
+  <meta property="og:description" content="A simulated UR5e arm at a Blackjack table. It signals hit or stand with its gripper and moves chips to bet.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashritv.com/projects/ur5-poker">
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=mxq4nbr1">
-  <link rel="stylesheet" href="/projects.css?v=mxq4nbr1">
+  <link rel="stylesheet" href="/styles.css?v=mxq662ac">
+  <link rel="stylesheet" href="/projects.css?v=mxq662ac">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="page-projects">
@@ -33,24 +33,42 @@
   <p class="pf-crumb"><a href="/projects">Projects</a> / <span>Earlier</span></p>
   <header class="pf-item-head">
     <div class="pf-item-text">
-      <p class="pt-tags pf-item-tags">#robotics #ml</p>
-      <h1>UR5 poker robot</h1>
-      <p class="pf-item-oneline">A robot arm that reads cards with computer vision and plays Texas Hold&#39;em.</p>
+      <p class="pt-tags pf-item-tags">#robotics #hardware</p>
+      <h1>UR5e Blackjack</h1>
+      <p class="pf-item-oneline">A simulated UR5e arm at a Blackjack table. It signals hit or stand with its gripper and moves chips to bet.</p>
       
     </div>
     <div class="pf-item-art"><span class="pt-art"><canvas data-seed="ur5-poker" aria-hidden="true"></canvas></span></div>
   </header>
+  <dl class="pf-key">
+    <div><dt>My contribution</dt><dd>Motion planning and the gripper, on a team of four.</dd></div>
+    <div><dt>Strongest result</dt><dd>Completed in simulation. The arm makes the hit and stand gestures and picks up and moves a chip to bet. Reading the cards with a camera was left for future work.</dd></div>
+    <div><dt>Open question</dt><dd>Can someone across the table read the gesture before they see its label?</dd></div>
+  </dl>
   <dl class="pf-meta">
-    <div><dt>Years</dt><dd>Undergrad</dd></div>
+    <div><dt>Years</dt><dd>2023</dd></div>
     <div><dt>Status</dt><dd>Done</dd></div>
     <div><dt>Area</dt><dd>Earlier</dd></div>
-    <div><dt>Context</dt><dd>Undergraduate project at Duke</dd></div>
+    <div><dt>Context</dt><dd>Final project for a robotics course at Duke, built by a team of four</dd></div>
   </dl>
+  
   
   <div class="pf-about">
   <section class="pf-about-sec" aria-labelledby="pf-about-0">
     <h2 id="pf-about-0">What it is</h2>
-    <p>A computer-vision system that lets a UR5 robot arm identify cards and play Texas Hold&#39;em against human opponents in a simulated game environment.</p>
+    <p>My teammates and I built a casino in Gazebo and a simulated UR5e arm that plays a hand of Blackjack. A person chooses hit or stand in the terminal. The arm makes the matching gesture and moves a chip across the table to bet.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-1">
+    <h2 id="pf-about-1">My part</h2>
+    <p>Motion planning and the gripper. I worked on getting the arm into a safe starting position, planning the hit, stand and betting motions, and attaching the chip so it travels with the gripper. Send two movements too close together and the controller threw an error. Wait too long and it timed out.</p>
+    
+    
+  </section>
+  <section class="pf-about-sec" aria-labelledby="pf-about-2">
+    <h2 id="pf-about-2">What we left open</h2>
+    <p>We planned for the robot to read the cards with a camera. It doesn&#39;t. The game runs from a Blackjack script, and the arm is told which move to make.</p>
     
     
   </section>
@@ -71,7 +89,7 @@
   </section>
   <section class="pf-collab" aria-labelledby="pf-collab-h">
     <h2 id="pf-collab-h">Want to work on this with me?</h2>
-    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=UR5%20poker%20robot">ashrit@mit.edu</a></p>
+    <p>I&#39;m glad to hear from anyone who wants to build on this, test it or argue with it. <a href="mailto:ashrit@mit.edu?subject=UR5e%20Blackjack">ashrit@mit.edu</a></p>
   </section>
   <section class="pf-related" aria-labelledby="pf-related-h">
     <h2 id="pf-related-h">More in Earlier</h2>
@@ -114,7 +132,7 @@
     <p class="footer-links"><a href="/">home</a> <a href="/projects">projects</a> <a href="https://github.com/AshritVerma">github</a></p>
   </div>
 </footer>
-  <script src="/theme.js?v=mxq4nbr1" defer></script>
-  <script src="/projects.js?v=mxq4nbr1" defer></script>
+  <script src="/theme.js?v=mxq662ac" defer></script>
+  <script src="/projects.js?v=mxq662ac" defer></script>
 </body>
 </html>
