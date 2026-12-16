@@ -299,6 +299,20 @@ body.page-projects a { color: inherit; }
 .hm-bg-v { color: var(--muted); font-size: 1.05rem; line-height: 1.55; max-width: 62ch; }
 .hm-bg-v a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--faint); white-space: nowrap; }
 .hm-bg-v a:hover { color: var(--pf-accent); text-decoration-color: currentColor; }
+/* Family photos: a five-up mosaic with the tile grid's hairlines. Tall photos are
+   3:4; a wide one spans two columns and takes its row's height. Six tall and two
+   wide fill two rows here and five rows two-up on a phone. Always in color. */
+.hm-photos {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px;
+  background: var(--rule); border: 1px solid var(--rule); max-width: 64rem;
+}
+.hm-photo { position: relative; margin: 0; aspect-ratio: 3 / 4; overflow: hidden; background: var(--card); }
+.hm-photo-wide { grid-column: span 2; aspect-ratio: auto; }
+.hm-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 40rem) {
+  .hm-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-photo-wide { aspect-ratio: 3 / 2; }
+}
 .hm-contact-links {
   display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin: 0;
   font-family: var(--mh-display); font-weight: 700;
