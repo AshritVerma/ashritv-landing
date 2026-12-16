@@ -273,7 +273,8 @@ body.page-projects a { color: inherit; }
 .pf-collab a { color: var(--pf-accent); }
 
 /* ── Home (/) ── the same black-and-white look, set as an introduction:
-   big name, a short intro, a few project tiles, Jarvis Voice, background. */
+   big name, a short intro with family photos beside it, a few project tiles,
+   Jarvis Voice, background. */
 .hm-hero { padding: 0.5rem 0 3rem; border-bottom: 1px solid var(--rule); }
 .hm-hero h1 {
   font-family: var(--mh-display); font-weight: 700;
@@ -299,19 +300,90 @@ body.page-projects a { color: inherit; }
 .hm-bg-v { color: var(--muted); font-size: 1.05rem; line-height: 1.55; max-width: 62ch; }
 .hm-bg-v a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--faint); white-space: nowrap; }
 .hm-bg-v a:hover { color: var(--pf-accent); text-decoration-color: currentColor; }
-/* Family photos: a five-up mosaic with the tile grid's hairlines. Tall photos are
-   3:4; a wide one spans two columns and takes its row's height. Six tall and two
-   wide fill two rows here and five rows two-up on a phone. Always in color. */
-.hm-photos {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px;
-  background: var(--rule); border: 1px solid var(--rule); max-width: 64rem;
+/* Family photos, in the hero. Six tall (3:4) and two wide (3:2) photos add up to ten
+   columns. By default (touch screens, narrow windows) they are a row to swipe through,
+   in color, each with its caption under it. With a pointer that hovers and room to
+   spare they are one strip under the intro, or five by two beside it on a wide
+   screen: gray until the pointer or the keyboard is on one, which then turns to color
+   and puts its caption on the line under the photos (in place of the hint). */
+.hm-hero-text { min-width: 0; }
+.hm-family {
+  --hm-pad: clamp(1.25rem, 4vw, 2.5rem); /* main's side padding, so the row runs to the screen edge */
+  --hm-photo-h: min(54vw, clamp(13rem, 28vw, 18rem)); /* photo height in the swipe row */
+  display: flex; flex-direction: column; margin: 2.5rem 0 0;
 }
-.hm-photo { position: relative; margin: 0; aspect-ratio: 3 / 4; overflow: hidden; background: var(--card); }
-.hm-photo-wide { grid-column: span 2; aspect-ratio: auto; }
-.hm-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 40rem) {
-  .hm-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hm-photo-wide { aspect-ratio: 3 / 2; }
+.hm-family-hint { order: -1; margin: 0 0 0.7rem; }
+.hm-family-hint .hm-photo-k { margin: 0; color: var(--faint); }
+.hm-family-hint .hm-photo-t { display: none; }
+.hm-photos {
+  display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x proximity;
+  margin-inline: calc(-1 * var(--hm-pad)); padding: 0 var(--hm-pad) 0.5rem; scroll-padding-inline: var(--hm-pad);
+  scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+}
+.hm-photo { flex: none; width: calc(var(--hm-photo-h) * 0.75); margin: 0; scroll-snap-align: start; outline: none; }
+.hm-photo-wide { width: calc(var(--hm-photo-h) * 1.5); }
+.hm-photo-img { display: block; position: relative; height: var(--hm-photo-h); overflow: hidden; background: var(--card); }
+.hm-photo-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.hm-photo:focus-visible .hm-photo-img { outline: 2px solid var(--pf-accent); outline-offset: -2px; }
+.hm-photo figcaption { padding-top: 0.6rem; }
+.hm-photo-k {
+  display: block; margin-bottom: 0.3rem;
+  font-size: 0.7rem; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pf-accent);
+}
+.hm-photo-k > span { display: block; }
+.hm-photo-when { color: var(--faint); }
+.hm-photo-t { display: block; font-size: 0.85rem; line-height: 1.45; color: var(--muted); }
+@media (hover: hover) and (min-width: 60rem) {
+  .hm-family { --cap: 5.2rem; display: block; position: relative; margin-top: 2.75rem; padding-bottom: var(--cap); }
+  .hm-photos {
+    display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 1px; overflow: visible;
+    margin: 0; padding: 0; background: var(--rule); border: 1px solid var(--rule);
+  }
+  .hm-photo { display: grid; width: auto; background: var(--bg); }
+  .hm-photo-wide { grid-column: span 2; }
+  .hm-photo-img {
+    height: auto; aspect-ratio: 3 / 4;
+    transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.22s;
+  }
+  .hm-photo-wide .hm-photo-img { aspect-ratio: auto; }
+  .hm-photo-img img { filter: grayscale(1) contrast(1.05); transition: filter 0.22s; }
+  .hm-photo:hover .hm-photo-img,
+  .hm-photo:focus-visible .hm-photo-img {
+    z-index: 5; outline: none; transform: scale(1.1);
+    box-shadow: 0 0 0 1px var(--pf-accent), 0 0 2.2rem 0.25rem color-mix(in srgb, var(--pf-accent) 28%, transparent);
+  }
+  .hm-photo:hover .hm-photo-img img, .hm-photo:focus-visible .hm-photo-img img { filter: none; }
+  /* While one photo is lit, the rest step back. */
+  .hm-photos:hover .hm-photo:not(:hover):not(:focus-visible) .hm-photo-img img { filter: grayscale(1) contrast(1.05) brightness(0.62); }
+  .hm-photos:has(.hm-photo:focus-visible) .hm-photo:not(:hover):not(:focus-visible) .hm-photo-img img { filter: grayscale(1) contrast(1.05) brightness(0.62); }
+  /* The caption line: every caption and the hint share the space under the photos. */
+  .hm-photo figcaption,
+  .hm-family-hint {
+    position: absolute; left: 0; right: 0; top: calc(100% - var(--cap));
+    box-sizing: border-box; min-height: var(--cap); margin: 0; padding-top: 1.1rem; background: var(--bg);
+  }
+  .hm-photo figcaption { z-index: 1; opacity: 0; pointer-events: none; }
+  .hm-photo:hover figcaption, .hm-photo:focus-visible figcaption { opacity: 1; transition: opacity 0.2s; }
+  .hm-photo:hover figcaption { z-index: 2; }
+  .hm-photo-k > span { display: inline; }
+  .hm-photo-when { color: inherit; }
+  .hm-photo-k > span + .hm-photo-when::before { content: "\00b7\00a0"; }
+  .hm-photo-t { font-size: 0.95rem; color: var(--fg); max-width: 72ch; text-wrap: pretty; }
+  .hm-family-hint { transition: opacity 0.2s; }
+  .hm-family-hint .hm-photo-k { margin-bottom: 0.3rem; }
+  .hm-family-hint .hm-photo-t { display: block; color: var(--muted); }
+  .hm-photos:hover ~ .hm-family-hint { opacity: 0; }
+  .hm-photos:has(.hm-photo:focus-visible) ~ .hm-family-hint { opacity: 0; }
+}
+@media (hover: hover) and (min-width: 84rem) {
+  /* The name needs 46rem to stay on one line; the photos take what is left, up to 44rem. */
+  .hm-hero-split { display: grid; grid-template-columns: minmax(46rem, 1fr) minmax(0, 44rem); column-gap: 3.5rem; align-items: end; }
+  .hm-hero-split .hm-family { --cap: 5.5rem; margin-top: 0; }
+  .hm-hero-split .hm-photos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-photo-img, .hm-photo-img img, .hm-photo figcaption, .hm-family-hint { transition: none !important; }
+  .hm-photo:hover .hm-photo-img, .hm-photo:focus-visible .hm-photo-img { transform: none; }
 }
 .hm-contact-links {
   display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin: 0;
